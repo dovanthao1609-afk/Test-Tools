@@ -1,0 +1,989 @@
+<edit-config xmlns="urn:ietf:params:xml:ns:netconf:base:1.0" xmlns:nc="urn:ietf:params:xml:ns:netconf:base:1.0">
+  <target>
+    <candidate/>
+  </target>
+  <test-option>test-then-set</test-option>
+  <error-option>rollback-on-error</error-option>
+  <config>
+    <hardware xmlns="urn:ietf:params:xml:ns:yang:ietf-hardware">
+      <component xmlns:nc="urn:ietf:params:xml:ns:netconf:base:1.0" nc:operation="delete">
+        <name>gpon0/3_onu010</name>
+      </component>
+      <component xmlns:nc="urn:ietf:params:xml:ns:netconf:base:1.0" nc:operation="delete">
+        <name>gpon0/3_onu010_aniport1_1</name>
+      </component>
+      <component xmlns:nc="urn:ietf:params:xml:ns:netconf:base:1.0" nc:operation="delete">
+        <name>gpon0/3_onu010_cage1_1</name>
+      </component>
+      <component xmlns:nc="urn:ietf:params:xml:ns:netconf:base:1.0" nc:operation="delete">
+        <name>gpon0/3_onu010_card1</name>
+      </component>
+      <component xmlns:nc="urn:ietf:params:xml:ns:netconf:base:1.0" nc:operation="delete">
+        <name>gpon0/3_onu010_sfp1_1</name>
+      </component>
+    </hardware>
+    <forwarding xmlns="urn:bbf:yang:bbf-l2-forwarding">
+      <forwarders>
+        <forwarder>
+          <name>fwd.vlan135.cli.attach</name>
+          <ports>
+            <port xmlns:nc="urn:ietf:params:xml:ns:netconf:base:1.0" nc:operation="delete">
+              <name>fwd_gpon0/3_onu010_o_venet1_1_c0135_any</name>
+            </port>
+          </ports>
+        </forwarder>
+        <forwarder>
+          <name>fwd.vlan200.cli.attach</name>
+          <ports>
+            <port xmlns:nc="urn:ietf:params:xml:ns:netconf:base:1.0" nc:operation="delete">
+              <name>fwd_gpon0/3_onu010_o_venet1_1_c0200_any</name>
+            </port>
+          </ports>
+        </forwarder>
+      </forwarders>
+    </forwarding>
+    <link-table xmlns="urn:bbf:yang:bbf-link-table">
+      <link-table xmlns:nc="urn:ietf:params:xml:ns:netconf:base:1.0" nc:operation="delete">
+        <from-interface>gpon0/3_onu010_ani1_1</from-interface>
+      </link-table>
+      <link-table xmlns:nc="urn:ietf:params:xml:ns:netconf:base:1.0" nc:operation="delete">
+        <from-interface>gpon0/3_onu010_veip_1</from-interface>
+      </link-table>
+    </link-table>
+    <interfaces xmlns="urn:ietf:params:xml:ns:yang:ietf-interfaces">
+      <interface xmlns:nc="urn:ietf:params:xml:ns:netconf:base:1.0" nc:operation="delete">
+        <name>gpon0/3_onu010_ani1_1</name>
+      </interface>
+      <interface xmlns:nc="urn:ietf:params:xml:ns:netconf:base:1.0" nc:operation="delete">
+        <name>gpon0/3_onu010_o_venet1_1_c0135_any</name>
+      </interface>
+      <interface xmlns:nc="urn:ietf:params:xml:ns:netconf:base:1.0" nc:operation="delete">
+        <name>gpon0/3_onu010_o_venet1_1_c0200_any</name>
+      </interface>
+      <interface xmlns:nc="urn:ietf:params:xml:ns:netconf:base:1.0" nc:operation="delete">
+        <name>gpon0/3_onu010_vani1_1</name>
+      </interface>
+      <interface xmlns:nc="urn:ietf:params:xml:ns:netconf:base:1.0" nc:operation="delete">
+        <name>gpon0/3_onu010_veip_1</name>
+      </interface>
+      <interface xmlns:nc="urn:ietf:params:xml:ns:netconf:base:1.0" nc:operation="delete">
+        <name>gpon0/3_onu010_veip_1_c0135_any</name>
+      </interface>
+      <interface xmlns:nc="urn:ietf:params:xml:ns:netconf:base:1.0" nc:operation="delete">
+        <name>gpon0/3_onu010_veip_1_c0200_any</name>
+      </interface>
+      <interface xmlns:nc="urn:ietf:params:xml:ns:netconf:base:1.0" nc:operation="delete">
+        <name>gpon0/3_onu010_venet1_1</name>
+      </interface>
+    </interfaces>
+    <xpongemtcont xmlns="urn:bbf:yang:bbf-xpongemtcont">
+      <gemports>
+        <gemport xmlns:nc="urn:ietf:params:xml:ns:netconf:base:1.0" nc:operation="delete">
+          <name>gpon0/3_onu010_gem1_1</name>
+        </gemport>
+        <gemport xmlns:nc="urn:ietf:params:xml:ns:netconf:base:1.0" nc:operation="delete">
+          <name>gpon0/3_onu010_gem1_2</name>
+        </gemport>
+      </gemports>
+      <tconts>
+        <tcont xmlns:nc="urn:ietf:params:xml:ns:netconf:base:1.0" nc:operation="delete">
+          <name>gpon0/3_onu010_tcont1_1</name>
+        </tcont>
+        <tcont xmlns:nc="urn:ietf:params:xml:ns:netconf:base:1.0" nc:operation="delete">
+          <name>gpon0/3_onu010_tcont1_2</name>
+        </tcont>
+      </tconts>
+    </xpongemtcont>
+  </config>
+</edit-config>
+---
+<edit-config xmlns="urn:ietf:params:xml:ns:netconf:base:1.0" xmlns:nc="urn:ietf:params:xml:ns:netconf:base:1.0">
+  <target>
+    <candidate/>
+  </target>
+  <test-option>test-then-set</test-option>
+  <error-option>rollback-on-error</error-option>
+  <config>
+    <hardware xmlns="urn:ietf:params:xml:ns:yang:ietf-hardware">
+      <component xmlns:nc="urn:ietf:params:xml:ns:netconf:base:1.0" nc:operation="delete">
+        <name>gpon0/3_onu009</name>
+      </component>
+      <component xmlns:nc="urn:ietf:params:xml:ns:netconf:base:1.0" nc:operation="delete">
+        <name>gpon0/3_onu009_aniport1_1</name>
+      </component>
+      <component xmlns:nc="urn:ietf:params:xml:ns:netconf:base:1.0" nc:operation="delete">
+        <name>gpon0/3_onu009_cage1_1</name>
+      </component>
+      <component xmlns:nc="urn:ietf:params:xml:ns:netconf:base:1.0" nc:operation="delete">
+        <name>gpon0/3_onu009_card1</name>
+      </component>
+      <component xmlns:nc="urn:ietf:params:xml:ns:netconf:base:1.0" nc:operation="delete">
+        <name>gpon0/3_onu009_sfp1_1</name>
+      </component>
+    </hardware>
+    <forwarding xmlns="urn:bbf:yang:bbf-l2-forwarding">
+      <forwarders>
+        <forwarder>
+          <name>fwd.vlan135.cli.attach</name>
+          <ports>
+            <port xmlns:nc="urn:ietf:params:xml:ns:netconf:base:1.0" nc:operation="delete">
+              <name>fwd_gpon0/3_onu009_o_venet1_1_c0135_any</name>
+            </port>
+          </ports>
+        </forwarder>
+        <forwarder>
+          <name>fwd.vlan200.cli.attach</name>
+          <ports>
+            <port xmlns:nc="urn:ietf:params:xml:ns:netconf:base:1.0" nc:operation="delete">
+              <name>fwd_gpon0/3_onu009_o_venet1_1_c0200_any</name>
+            </port>
+          </ports>
+        </forwarder>
+      </forwarders>
+    </forwarding>
+    <link-table xmlns="urn:bbf:yang:bbf-link-table">
+      <link-table xmlns:nc="urn:ietf:params:xml:ns:netconf:base:1.0" nc:operation="delete">
+        <from-interface>gpon0/3_onu009_ani1_1</from-interface>
+      </link-table>
+      <link-table xmlns:nc="urn:ietf:params:xml:ns:netconf:base:1.0" nc:operation="delete">
+        <from-interface>gpon0/3_onu009_veip_1</from-interface>
+      </link-table>
+    </link-table>
+    <interfaces xmlns="urn:ietf:params:xml:ns:yang:ietf-interfaces">
+      <interface xmlns:nc="urn:ietf:params:xml:ns:netconf:base:1.0" nc:operation="delete">
+        <name>gpon0/3_onu009_ani1_1</name>
+      </interface>
+      <interface xmlns:nc="urn:ietf:params:xml:ns:netconf:base:1.0" nc:operation="delete">
+        <name>gpon0/3_onu009_o_venet1_1_c0135_any</name>
+      </interface>
+      <interface xmlns:nc="urn:ietf:params:xml:ns:netconf:base:1.0" nc:operation="delete">
+        <name>gpon0/3_onu009_o_venet1_1_c0200_any</name>
+      </interface>
+      <interface xmlns:nc="urn:ietf:params:xml:ns:netconf:base:1.0" nc:operation="delete">
+        <name>gpon0/3_onu009_vani1_1</name>
+      </interface>
+      <interface xmlns:nc="urn:ietf:params:xml:ns:netconf:base:1.0" nc:operation="delete">
+        <name>gpon0/3_onu009_veip_1</name>
+      </interface>
+      <interface xmlns:nc="urn:ietf:params:xml:ns:netconf:base:1.0" nc:operation="delete">
+        <name>gpon0/3_onu009_veip_1_c0135_any</name>
+      </interface>
+      <interface xmlns:nc="urn:ietf:params:xml:ns:netconf:base:1.0" nc:operation="delete">
+        <name>gpon0/3_onu009_veip_1_c0200_any</name>
+      </interface>
+      <interface xmlns:nc="urn:ietf:params:xml:ns:netconf:base:1.0" nc:operation="delete">
+        <name>gpon0/3_onu009_venet1_1</name>
+      </interface>
+    </interfaces>
+    <xpongemtcont xmlns="urn:bbf:yang:bbf-xpongemtcont">
+      <gemports>
+        <gemport xmlns:nc="urn:ietf:params:xml:ns:netconf:base:1.0" nc:operation="delete">
+          <name>gpon0/3_onu009_gem1_1</name>
+        </gemport>
+        <gemport xmlns:nc="urn:ietf:params:xml:ns:netconf:base:1.0" nc:operation="delete">
+          <name>gpon0/3_onu009_gem1_2</name>
+        </gemport>
+      </gemports>
+      <tconts>
+        <tcont xmlns:nc="urn:ietf:params:xml:ns:netconf:base:1.0" nc:operation="delete">
+          <name>gpon0/3_onu009_tcont1_1</name>
+        </tcont>
+        <tcont xmlns:nc="urn:ietf:params:xml:ns:netconf:base:1.0" nc:operation="delete">
+          <name>gpon0/3_onu009_tcont1_2</name>
+        </tcont>
+      </tconts>
+    </xpongemtcont>
+  </config>
+</edit-config>
+---
+<edit-config xmlns="urn:ietf:params:xml:ns:netconf:base:1.0" xmlns:nc="urn:ietf:params:xml:ns:netconf:base:1.0">
+  <target>
+    <candidate/>
+  </target>
+  <test-option>test-then-set</test-option>
+  <error-option>rollback-on-error</error-option>
+  <config>
+    <hardware xmlns="urn:ietf:params:xml:ns:yang:ietf-hardware">
+      <component xmlns:nc="urn:ietf:params:xml:ns:netconf:base:1.0" nc:operation="delete">
+        <name>gpon0/3_onu008</name>
+      </component>
+      <component xmlns:nc="urn:ietf:params:xml:ns:netconf:base:1.0" nc:operation="delete">
+        <name>gpon0/3_onu008_aniport1_1</name>
+      </component>
+      <component xmlns:nc="urn:ietf:params:xml:ns:netconf:base:1.0" nc:operation="delete">
+        <name>gpon0/3_onu008_cage1_1</name>
+      </component>
+      <component xmlns:nc="urn:ietf:params:xml:ns:netconf:base:1.0" nc:operation="delete">
+        <name>gpon0/3_onu008_card1</name>
+      </component>
+      <component xmlns:nc="urn:ietf:params:xml:ns:netconf:base:1.0" nc:operation="delete">
+        <name>gpon0/3_onu008_sfp1_1</name>
+      </component>
+    </hardware>
+    <forwarding xmlns="urn:bbf:yang:bbf-l2-forwarding">
+      <forwarders>
+        <forwarder>
+          <name>fwd.vlan135.cli.attach</name>
+          <ports>
+            <port xmlns:nc="urn:ietf:params:xml:ns:netconf:base:1.0" nc:operation="delete">
+              <name>fwd_gpon0/3_onu008_o_venet1_1_c0135_any</name>
+            </port>
+          </ports>
+        </forwarder>
+        <forwarder>
+          <name>fwd.vlan200.cli.attach</name>
+          <ports>
+            <port xmlns:nc="urn:ietf:params:xml:ns:netconf:base:1.0" nc:operation="delete">
+              <name>fwd_gpon0/3_onu008_o_venet1_1_c0200_any</name>
+            </port>
+          </ports>
+        </forwarder>
+      </forwarders>
+    </forwarding>
+    <link-table xmlns="urn:bbf:yang:bbf-link-table">
+      <link-table xmlns:nc="urn:ietf:params:xml:ns:netconf:base:1.0" nc:operation="delete">
+        <from-interface>gpon0/3_onu008_ani1_1</from-interface>
+      </link-table>
+      <link-table xmlns:nc="urn:ietf:params:xml:ns:netconf:base:1.0" nc:operation="delete">
+        <from-interface>gpon0/3_onu008_veip_1</from-interface>
+      </link-table>
+    </link-table>
+    <interfaces xmlns="urn:ietf:params:xml:ns:yang:ietf-interfaces">
+      <interface xmlns:nc="urn:ietf:params:xml:ns:netconf:base:1.0" nc:operation="delete">
+        <name>gpon0/3_onu008_ani1_1</name>
+      </interface>
+      <interface xmlns:nc="urn:ietf:params:xml:ns:netconf:base:1.0" nc:operation="delete">
+        <name>gpon0/3_onu008_o_venet1_1_c0135_any</name>
+      </interface>
+      <interface xmlns:nc="urn:ietf:params:xml:ns:netconf:base:1.0" nc:operation="delete">
+        <name>gpon0/3_onu008_o_venet1_1_c0200_any</name>
+      </interface>
+      <interface xmlns:nc="urn:ietf:params:xml:ns:netconf:base:1.0" nc:operation="delete">
+        <name>gpon0/3_onu008_vani1_1</name>
+      </interface>
+      <interface xmlns:nc="urn:ietf:params:xml:ns:netconf:base:1.0" nc:operation="delete">
+        <name>gpon0/3_onu008_veip_1</name>
+      </interface>
+      <interface xmlns:nc="urn:ietf:params:xml:ns:netconf:base:1.0" nc:operation="delete">
+        <name>gpon0/3_onu008_veip_1_c0135_any</name>
+      </interface>
+      <interface xmlns:nc="urn:ietf:params:xml:ns:netconf:base:1.0" nc:operation="delete">
+        <name>gpon0/3_onu008_veip_1_c0200_any</name>
+      </interface>
+      <interface xmlns:nc="urn:ietf:params:xml:ns:netconf:base:1.0" nc:operation="delete">
+        <name>gpon0/3_onu008_venet1_1</name>
+      </interface>
+    </interfaces>
+    <xpongemtcont xmlns="urn:bbf:yang:bbf-xpongemtcont">
+      <gemports>
+        <gemport xmlns:nc="urn:ietf:params:xml:ns:netconf:base:1.0" nc:operation="delete">
+          <name>gpon0/3_onu008_gem1_1</name>
+        </gemport>
+        <gemport xmlns:nc="urn:ietf:params:xml:ns:netconf:base:1.0" nc:operation="delete">
+          <name>gpon0/3_onu008_gem1_2</name>
+        </gemport>
+      </gemports>
+      <tconts>
+        <tcont xmlns:nc="urn:ietf:params:xml:ns:netconf:base:1.0" nc:operation="delete">
+          <name>gpon0/3_onu008_tcont1_1</name>
+        </tcont>
+        <tcont xmlns:nc="urn:ietf:params:xml:ns:netconf:base:1.0" nc:operation="delete">
+          <name>gpon0/3_onu008_tcont1_2</name>
+        </tcont>
+      </tconts>
+    </xpongemtcont>
+  </config>
+</edit-config>
+---
+<edit-config xmlns="urn:ietf:params:xml:ns:netconf:base:1.0" xmlns:nc="urn:ietf:params:xml:ns:netconf:base:1.0">
+  <target>
+    <candidate/>
+  </target>
+  <test-option>test-then-set</test-option>
+  <error-option>rollback-on-error</error-option>
+  <config>
+    <hardware xmlns="urn:ietf:params:xml:ns:yang:ietf-hardware">
+      <component xmlns:nc="urn:ietf:params:xml:ns:netconf:base:1.0" nc:operation="delete">
+        <name>gpon0/3_onu007</name>
+      </component>
+      <component xmlns:nc="urn:ietf:params:xml:ns:netconf:base:1.0" nc:operation="delete">
+        <name>gpon0/3_onu007_aniport1_1</name>
+      </component>
+      <component xmlns:nc="urn:ietf:params:xml:ns:netconf:base:1.0" nc:operation="delete">
+        <name>gpon0/3_onu007_cage1_1</name>
+      </component>
+      <component xmlns:nc="urn:ietf:params:xml:ns:netconf:base:1.0" nc:operation="delete">
+        <name>gpon0/3_onu007_card1</name>
+      </component>
+      <component xmlns:nc="urn:ietf:params:xml:ns:netconf:base:1.0" nc:operation="delete">
+        <name>gpon0/3_onu007_sfp1_1</name>
+      </component>
+    </hardware>
+    <forwarding xmlns="urn:bbf:yang:bbf-l2-forwarding">
+      <forwarders>
+        <forwarder>
+          <name>fwd.vlan135.cli.attach</name>
+          <ports>
+            <port xmlns:nc="urn:ietf:params:xml:ns:netconf:base:1.0" nc:operation="delete">
+              <name>fwd_gpon0/3_onu007_o_venet1_1_c0135_any</name>
+            </port>
+          </ports>
+        </forwarder>
+        <forwarder>
+          <name>fwd.vlan200.cli.attach</name>
+          <ports>
+            <port xmlns:nc="urn:ietf:params:xml:ns:netconf:base:1.0" nc:operation="delete">
+              <name>fwd_gpon0/3_onu007_o_venet1_1_c0200_any</name>
+            </port>
+          </ports>
+        </forwarder>
+      </forwarders>
+    </forwarding>
+    <link-table xmlns="urn:bbf:yang:bbf-link-table">
+      <link-table xmlns:nc="urn:ietf:params:xml:ns:netconf:base:1.0" nc:operation="delete">
+        <from-interface>gpon0/3_onu007_ani1_1</from-interface>
+      </link-table>
+      <link-table xmlns:nc="urn:ietf:params:xml:ns:netconf:base:1.0" nc:operation="delete">
+        <from-interface>gpon0/3_onu007_veip_1</from-interface>
+      </link-table>
+    </link-table>
+    <interfaces xmlns="urn:ietf:params:xml:ns:yang:ietf-interfaces">
+      <interface xmlns:nc="urn:ietf:params:xml:ns:netconf:base:1.0" nc:operation="delete">
+        <name>gpon0/3_onu007_ani1_1</name>
+      </interface>
+      <interface xmlns:nc="urn:ietf:params:xml:ns:netconf:base:1.0" nc:operation="delete">
+        <name>gpon0/3_onu007_o_venet1_1_c0135_any</name>
+      </interface>
+      <interface xmlns:nc="urn:ietf:params:xml:ns:netconf:base:1.0" nc:operation="delete">
+        <name>gpon0/3_onu007_o_venet1_1_c0200_any</name>
+      </interface>
+      <interface xmlns:nc="urn:ietf:params:xml:ns:netconf:base:1.0" nc:operation="delete">
+        <name>gpon0/3_onu007_vani1_1</name>
+      </interface>
+      <interface xmlns:nc="urn:ietf:params:xml:ns:netconf:base:1.0" nc:operation="delete">
+        <name>gpon0/3_onu007_veip_1</name>
+      </interface>
+      <interface xmlns:nc="urn:ietf:params:xml:ns:netconf:base:1.0" nc:operation="delete">
+        <name>gpon0/3_onu007_veip_1_c0135_any</name>
+      </interface>
+      <interface xmlns:nc="urn:ietf:params:xml:ns:netconf:base:1.0" nc:operation="delete">
+        <name>gpon0/3_onu007_veip_1_c0200_any</name>
+      </interface>
+      <interface xmlns:nc="urn:ietf:params:xml:ns:netconf:base:1.0" nc:operation="delete">
+        <name>gpon0/3_onu007_venet1_1</name>
+      </interface>
+    </interfaces>
+    <xpongemtcont xmlns="urn:bbf:yang:bbf-xpongemtcont">
+      <gemports>
+        <gemport xmlns:nc="urn:ietf:params:xml:ns:netconf:base:1.0" nc:operation="delete">
+          <name>gpon0/3_onu007_gem1_1</name>
+        </gemport>
+        <gemport xmlns:nc="urn:ietf:params:xml:ns:netconf:base:1.0" nc:operation="delete">
+          <name>gpon0/3_onu007_gem1_2</name>
+        </gemport>
+      </gemports>
+      <tconts>
+        <tcont xmlns:nc="urn:ietf:params:xml:ns:netconf:base:1.0" nc:operation="delete">
+          <name>gpon0/3_onu007_tcont1_1</name>
+        </tcont>
+        <tcont xmlns:nc="urn:ietf:params:xml:ns:netconf:base:1.0" nc:operation="delete">
+          <name>gpon0/3_onu007_tcont1_2</name>
+        </tcont>
+      </tconts>
+    </xpongemtcont>
+  </config>
+</edit-config>
+---
+<edit-config xmlns="urn:ietf:params:xml:ns:netconf:base:1.0" xmlns:nc="urn:ietf:params:xml:ns:netconf:base:1.0">
+  <target>
+    <candidate/>
+  </target>
+  <test-option>test-then-set</test-option>
+  <error-option>rollback-on-error</error-option>
+  <config>
+    <hardware xmlns="urn:ietf:params:xml:ns:yang:ietf-hardware">
+      <component xmlns:nc="urn:ietf:params:xml:ns:netconf:base:1.0" nc:operation="delete">
+        <name>gpon0/3_onu006</name>
+      </component>
+      <component xmlns:nc="urn:ietf:params:xml:ns:netconf:base:1.0" nc:operation="delete">
+        <name>gpon0/3_onu006_aniport1_1</name>
+      </component>
+      <component xmlns:nc="urn:ietf:params:xml:ns:netconf:base:1.0" nc:operation="delete">
+        <name>gpon0/3_onu006_cage1_1</name>
+      </component>
+      <component xmlns:nc="urn:ietf:params:xml:ns:netconf:base:1.0" nc:operation="delete">
+        <name>gpon0/3_onu006_card1</name>
+      </component>
+      <component xmlns:nc="urn:ietf:params:xml:ns:netconf:base:1.0" nc:operation="delete">
+        <name>gpon0/3_onu006_sfp1_1</name>
+      </component>
+    </hardware>
+    <forwarding xmlns="urn:bbf:yang:bbf-l2-forwarding">
+      <forwarders>
+        <forwarder>
+          <name>fwd.vlan200.cli.attach</name>
+          <ports>
+            <port xmlns:nc="urn:ietf:params:xml:ns:netconf:base:1.0" nc:operation="delete">
+              <name>fwd_gpon0/3_onu006_o_venet1_1_c0200_any</name>
+            </port>
+          </ports>
+        </forwarder>
+        <forwarder>
+          <name>fwd.vlan2021.cli.attach</name>
+          <ports>
+            <port xmlns:nc="urn:ietf:params:xml:ns:netconf:base:1.0" nc:operation="delete">
+              <name>fwd_gpon0/3_onu006_o_venet1_1_c2021_any</name>
+            </port>
+          </ports>
+        </forwarder>
+      </forwarders>
+    </forwarding>
+    <link-table xmlns="urn:bbf:yang:bbf-link-table">
+      <link-table xmlns:nc="urn:ietf:params:xml:ns:netconf:base:1.0" nc:operation="delete">
+        <from-interface>gpon0/3_onu006_ani1_1</from-interface>
+      </link-table>
+      <link-table xmlns:nc="urn:ietf:params:xml:ns:netconf:base:1.0" nc:operation="delete">
+        <from-interface>gpon0/3_onu006_veip_1</from-interface>
+      </link-table>
+    </link-table>
+    <interfaces xmlns="urn:ietf:params:xml:ns:yang:ietf-interfaces">
+      <interface xmlns:nc="urn:ietf:params:xml:ns:netconf:base:1.0" nc:operation="delete">
+        <name>gpon0/3_onu006_ani1_1</name>
+      </interface>
+      <interface xmlns:nc="urn:ietf:params:xml:ns:netconf:base:1.0" nc:operation="delete">
+        <name>gpon0/3_onu006_o_venet1_1_c0200_any</name>
+      </interface>
+      <interface xmlns:nc="urn:ietf:params:xml:ns:netconf:base:1.0" nc:operation="delete">
+        <name>gpon0/3_onu006_o_venet1_1_c2021_any</name>
+      </interface>
+      <interface xmlns:nc="urn:ietf:params:xml:ns:netconf:base:1.0" nc:operation="delete">
+        <name>gpon0/3_onu006_vani1_1</name>
+      </interface>
+      <interface xmlns:nc="urn:ietf:params:xml:ns:netconf:base:1.0" nc:operation="delete">
+        <name>gpon0/3_onu006_veip_1</name>
+      </interface>
+      <interface xmlns:nc="urn:ietf:params:xml:ns:netconf:base:1.0" nc:operation="delete">
+        <name>gpon0/3_onu006_veip_1_c0200_any</name>
+      </interface>
+      <interface xmlns:nc="urn:ietf:params:xml:ns:netconf:base:1.0" nc:operation="delete">
+        <name>gpon0/3_onu006_veip_1_c2021_any</name>
+      </interface>
+      <interface xmlns:nc="urn:ietf:params:xml:ns:netconf:base:1.0" nc:operation="delete">
+        <name>gpon0/3_onu006_venet1_1</name>
+      </interface>
+    </interfaces>
+    <xpongemtcont xmlns="urn:bbf:yang:bbf-xpongemtcont">
+      <gemports>
+        <gemport xmlns:nc="urn:ietf:params:xml:ns:netconf:base:1.0" nc:operation="delete">
+          <name>gpon0/3_onu006_gem1_1</name>
+        </gemport>
+        <gemport xmlns:nc="urn:ietf:params:xml:ns:netconf:base:1.0" nc:operation="delete">
+          <name>gpon0/3_onu006_gem1_2</name>
+        </gemport>
+      </gemports>
+      <tconts>
+        <tcont xmlns:nc="urn:ietf:params:xml:ns:netconf:base:1.0" nc:operation="delete">
+          <name>gpon0/3_onu006_tcont1_1</name>
+        </tcont>
+        <tcont xmlns:nc="urn:ietf:params:xml:ns:netconf:base:1.0" nc:operation="delete">
+          <name>gpon0/3_onu006_tcont1_2</name>
+        </tcont>
+      </tconts>
+    </xpongemtcont>
+  </config>
+</edit-config>
+---
+<edit-config xmlns="urn:ietf:params:xml:ns:netconf:base:1.0" xmlns:nc="urn:ietf:params:xml:ns:netconf:base:1.0">
+  <target>
+    <candidate/>
+  </target>
+  <test-option>test-then-set</test-option>
+  <error-option>rollback-on-error</error-option>
+  <config>
+    <hardware xmlns="urn:ietf:params:xml:ns:yang:ietf-hardware">
+      <component xmlns:nc="urn:ietf:params:xml:ns:netconf:base:1.0" nc:operation="delete">
+        <name>gpon0/3_onu005</name>
+      </component>
+      <component xmlns:nc="urn:ietf:params:xml:ns:netconf:base:1.0" nc:operation="delete">
+        <name>gpon0/3_onu005_aniport1_1</name>
+      </component>
+      <component xmlns:nc="urn:ietf:params:xml:ns:netconf:base:1.0" nc:operation="delete">
+        <name>gpon0/3_onu005_cage1_1</name>
+      </component>
+      <component xmlns:nc="urn:ietf:params:xml:ns:netconf:base:1.0" nc:operation="delete">
+        <name>gpon0/3_onu005_card1</name>
+      </component>
+      <component xmlns:nc="urn:ietf:params:xml:ns:netconf:base:1.0" nc:operation="delete">
+        <name>gpon0/3_onu005_sfp1_1</name>
+      </component>
+    </hardware>
+    <forwarding xmlns="urn:bbf:yang:bbf-l2-forwarding">
+      <forwarders>
+        <forwarder>
+          <name>fwd.vlan200.cli.attach</name>
+          <ports>
+            <port xmlns:nc="urn:ietf:params:xml:ns:netconf:base:1.0" nc:operation="delete">
+              <name>fwd_gpon0/3_onu005_o_venet1_1_c0200_any</name>
+            </port>
+          </ports>
+        </forwarder>
+        <forwarder>
+          <name>fwd.vlan2021.cli.attach</name>
+          <ports>
+            <port xmlns:nc="urn:ietf:params:xml:ns:netconf:base:1.0" nc:operation="delete">
+              <name>fwd_gpon0/3_onu005_o_venet1_1_c2021_any</name>
+            </port>
+          </ports>
+        </forwarder>
+      </forwarders>
+    </forwarding>
+    <link-table xmlns="urn:bbf:yang:bbf-link-table">
+      <link-table xmlns:nc="urn:ietf:params:xml:ns:netconf:base:1.0" nc:operation="delete">
+        <from-interface>gpon0/3_onu005_ani1_1</from-interface>
+      </link-table>
+      <link-table xmlns:nc="urn:ietf:params:xml:ns:netconf:base:1.0" nc:operation="delete">
+        <from-interface>gpon0/3_onu005_veip_1</from-interface>
+      </link-table>
+    </link-table>
+    <interfaces xmlns="urn:ietf:params:xml:ns:yang:ietf-interfaces">
+      <interface xmlns:nc="urn:ietf:params:xml:ns:netconf:base:1.0" nc:operation="delete">
+        <name>gpon0/3_onu005_ani1_1</name>
+      </interface>
+      <interface xmlns:nc="urn:ietf:params:xml:ns:netconf:base:1.0" nc:operation="delete">
+        <name>gpon0/3_onu005_o_venet1_1_c0200_any</name>
+      </interface>
+      <interface xmlns:nc="urn:ietf:params:xml:ns:netconf:base:1.0" nc:operation="delete">
+        <name>gpon0/3_onu005_o_venet1_1_c2021_any</name>
+      </interface>
+      <interface xmlns:nc="urn:ietf:params:xml:ns:netconf:base:1.0" nc:operation="delete">
+        <name>gpon0/3_onu005_vani1_1</name>
+      </interface>
+      <interface xmlns:nc="urn:ietf:params:xml:ns:netconf:base:1.0" nc:operation="delete">
+        <name>gpon0/3_onu005_veip_1</name>
+      </interface>
+      <interface xmlns:nc="urn:ietf:params:xml:ns:netconf:base:1.0" nc:operation="delete">
+        <name>gpon0/3_onu005_veip_1_c0200_any</name>
+      </interface>
+      <interface xmlns:nc="urn:ietf:params:xml:ns:netconf:base:1.0" nc:operation="delete">
+        <name>gpon0/3_onu005_veip_1_c2021_any</name>
+      </interface>
+      <interface xmlns:nc="urn:ietf:params:xml:ns:netconf:base:1.0" nc:operation="delete">
+        <name>gpon0/3_onu005_venet1_1</name>
+      </interface>
+    </interfaces>
+    <xpongemtcont xmlns="urn:bbf:yang:bbf-xpongemtcont">
+      <gemports>
+        <gemport xmlns:nc="urn:ietf:params:xml:ns:netconf:base:1.0" nc:operation="delete">
+          <name>gpon0/3_onu005_gem1_1</name>
+        </gemport>
+        <gemport xmlns:nc="urn:ietf:params:xml:ns:netconf:base:1.0" nc:operation="delete">
+          <name>gpon0/3_onu005_gem1_2</name>
+        </gemport>
+      </gemports>
+      <tconts>
+        <tcont xmlns:nc="urn:ietf:params:xml:ns:netconf:base:1.0" nc:operation="delete">
+          <name>gpon0/3_onu005_tcont1_1</name>
+        </tcont>
+        <tcont xmlns:nc="urn:ietf:params:xml:ns:netconf:base:1.0" nc:operation="delete">
+          <name>gpon0/3_onu005_tcont1_2</name>
+        </tcont>
+      </tconts>
+    </xpongemtcont>
+  </config>
+</edit-config>
+---
+<edit-config xmlns="urn:ietf:params:xml:ns:netconf:base:1.0" xmlns:nc="urn:ietf:params:xml:ns:netconf:base:1.0">
+  <target>
+    <candidate/>
+  </target>
+  <test-option>test-then-set</test-option>
+  <error-option>rollback-on-error</error-option>
+  <config>
+    <hardware xmlns="urn:ietf:params:xml:ns:yang:ietf-hardware">
+      <component xmlns:nc="urn:ietf:params:xml:ns:netconf:base:1.0" nc:operation="delete">
+        <name>gpon0/3_onu004</name>
+      </component>
+      <component xmlns:nc="urn:ietf:params:xml:ns:netconf:base:1.0" nc:operation="delete">
+        <name>gpon0/3_onu004_aniport1_1</name>
+      </component>
+      <component xmlns:nc="urn:ietf:params:xml:ns:netconf:base:1.0" nc:operation="delete">
+        <name>gpon0/3_onu004_cage1_1</name>
+      </component>
+      <component xmlns:nc="urn:ietf:params:xml:ns:netconf:base:1.0" nc:operation="delete">
+        <name>gpon0/3_onu004_card1</name>
+      </component>
+      <component xmlns:nc="urn:ietf:params:xml:ns:netconf:base:1.0" nc:operation="delete">
+        <name>gpon0/3_onu004_sfp1_1</name>
+      </component>
+    </hardware>
+    <forwarding xmlns="urn:bbf:yang:bbf-l2-forwarding">
+      <forwarders>
+        <forwarder>
+          <name>fwd.vlan200.cli.attach</name>
+          <ports>
+            <port xmlns:nc="urn:ietf:params:xml:ns:netconf:base:1.0" nc:operation="delete">
+              <name>fwd_gpon0/3_onu004_o_venet1_1_c0200_any</name>
+            </port>
+          </ports>
+        </forwarder>
+        <forwarder>
+          <name>fwd.vlan2021.cli.attach</name>
+          <ports>
+            <port xmlns:nc="urn:ietf:params:xml:ns:netconf:base:1.0" nc:operation="delete">
+              <name>fwd_gpon0/3_onu004_o_venet1_1_c2021_any</name>
+            </port>
+          </ports>
+        </forwarder>
+      </forwarders>
+    </forwarding>
+    <link-table xmlns="urn:bbf:yang:bbf-link-table">
+      <link-table xmlns:nc="urn:ietf:params:xml:ns:netconf:base:1.0" nc:operation="delete">
+        <from-interface>gpon0/3_onu004_ani1_1</from-interface>
+      </link-table>
+      <link-table xmlns:nc="urn:ietf:params:xml:ns:netconf:base:1.0" nc:operation="delete">
+        <from-interface>gpon0/3_onu004_veip_1</from-interface>
+      </link-table>
+    </link-table>
+    <interfaces xmlns="urn:ietf:params:xml:ns:yang:ietf-interfaces">
+      <interface xmlns:nc="urn:ietf:params:xml:ns:netconf:base:1.0" nc:operation="delete">
+        <name>gpon0/3_onu004_ani1_1</name>
+      </interface>
+      <interface xmlns:nc="urn:ietf:params:xml:ns:netconf:base:1.0" nc:operation="delete">
+        <name>gpon0/3_onu004_o_venet1_1_c0200_any</name>
+      </interface>
+      <interface xmlns:nc="urn:ietf:params:xml:ns:netconf:base:1.0" nc:operation="delete">
+        <name>gpon0/3_onu004_o_venet1_1_c2021_any</name>
+      </interface>
+      <interface xmlns:nc="urn:ietf:params:xml:ns:netconf:base:1.0" nc:operation="delete">
+        <name>gpon0/3_onu004_vani1_1</name>
+      </interface>
+      <interface xmlns:nc="urn:ietf:params:xml:ns:netconf:base:1.0" nc:operation="delete">
+        <name>gpon0/3_onu004_veip_1</name>
+      </interface>
+      <interface xmlns:nc="urn:ietf:params:xml:ns:netconf:base:1.0" nc:operation="delete">
+        <name>gpon0/3_onu004_veip_1_c0200_any</name>
+      </interface>
+      <interface xmlns:nc="urn:ietf:params:xml:ns:netconf:base:1.0" nc:operation="delete">
+        <name>gpon0/3_onu004_veip_1_c2021_any</name>
+      </interface>
+      <interface xmlns:nc="urn:ietf:params:xml:ns:netconf:base:1.0" nc:operation="delete">
+        <name>gpon0/3_onu004_venet1_1</name>
+      </interface>
+    </interfaces>
+    <xpongemtcont xmlns="urn:bbf:yang:bbf-xpongemtcont">
+      <gemports>
+        <gemport xmlns:nc="urn:ietf:params:xml:ns:netconf:base:1.0" nc:operation="delete">
+          <name>gpon0/3_onu004_gem1_1</name>
+        </gemport>
+        <gemport xmlns:nc="urn:ietf:params:xml:ns:netconf:base:1.0" nc:operation="delete">
+          <name>gpon0/3_onu004_gem1_2</name>
+        </gemport>
+      </gemports>
+      <tconts>
+        <tcont xmlns:nc="urn:ietf:params:xml:ns:netconf:base:1.0" nc:operation="delete">
+          <name>gpon0/3_onu004_tcont1_1</name>
+        </tcont>
+        <tcont xmlns:nc="urn:ietf:params:xml:ns:netconf:base:1.0" nc:operation="delete">
+          <name>gpon0/3_onu004_tcont1_2</name>
+        </tcont>
+      </tconts>
+    </xpongemtcont>
+  </config>
+</edit-config>
+---
+<edit-config xmlns="urn:ietf:params:xml:ns:netconf:base:1.0" xmlns:nc="urn:ietf:params:xml:ns:netconf:base:1.0">
+  <target>
+    <candidate/>
+  </target>
+  <test-option>test-then-set</test-option>
+  <error-option>rollback-on-error</error-option>
+  <config>
+    <hardware xmlns="urn:ietf:params:xml:ns:yang:ietf-hardware">
+      <component xmlns:nc="urn:ietf:params:xml:ns:netconf:base:1.0" nc:operation="delete">
+        <name>gpon0/3_onu003</name>
+      </component>
+      <component xmlns:nc="urn:ietf:params:xml:ns:netconf:base:1.0" nc:operation="delete">
+        <name>gpon0/3_onu003_aniport1_1</name>
+      </component>
+      <component xmlns:nc="urn:ietf:params:xml:ns:netconf:base:1.0" nc:operation="delete">
+        <name>gpon0/3_onu003_cage1_1</name>
+      </component>
+      <component xmlns:nc="urn:ietf:params:xml:ns:netconf:base:1.0" nc:operation="delete">
+        <name>gpon0/3_onu003_card1</name>
+      </component>
+      <component xmlns:nc="urn:ietf:params:xml:ns:netconf:base:1.0" nc:operation="delete">
+        <name>gpon0/3_onu003_sfp1_1</name>
+      </component>
+    </hardware>
+    <forwarding xmlns="urn:bbf:yang:bbf-l2-forwarding">
+      <forwarders>
+        <forwarder>
+          <name>fwd.vlan200.cli.attach</name>
+          <ports>
+            <port xmlns:nc="urn:ietf:params:xml:ns:netconf:base:1.0" nc:operation="delete">
+              <name>fwd_gpon0/3_onu003_o_venet1_1_c0200_any</name>
+            </port>
+          </ports>
+        </forwarder>
+        <forwarder>
+          <name>fwd.vlan2021.cli.attach</name>
+          <ports>
+            <port xmlns:nc="urn:ietf:params:xml:ns:netconf:base:1.0" nc:operation="delete">
+              <name>fwd_gpon0/3_onu003_o_venet1_1_c2021_any</name>
+            </port>
+          </ports>
+        </forwarder>
+      </forwarders>
+    </forwarding>
+    <link-table xmlns="urn:bbf:yang:bbf-link-table">
+      <link-table xmlns:nc="urn:ietf:params:xml:ns:netconf:base:1.0" nc:operation="delete">
+        <from-interface>gpon0/3_onu003_ani1_1</from-interface>
+      </link-table>
+      <link-table xmlns:nc="urn:ietf:params:xml:ns:netconf:base:1.0" nc:operation="delete">
+        <from-interface>gpon0/3_onu003_veip_1</from-interface>
+      </link-table>
+    </link-table>
+    <interfaces xmlns="urn:ietf:params:xml:ns:yang:ietf-interfaces">
+      <interface xmlns:nc="urn:ietf:params:xml:ns:netconf:base:1.0" nc:operation="delete">
+        <name>gpon0/3_onu003_ani1_1</name>
+      </interface>
+      <interface xmlns:nc="urn:ietf:params:xml:ns:netconf:base:1.0" nc:operation="delete">
+        <name>gpon0/3_onu003_o_venet1_1_c0200_any</name>
+      </interface>
+      <interface xmlns:nc="urn:ietf:params:xml:ns:netconf:base:1.0" nc:operation="delete">
+        <name>gpon0/3_onu003_o_venet1_1_c2021_any</name>
+      </interface>
+      <interface xmlns:nc="urn:ietf:params:xml:ns:netconf:base:1.0" nc:operation="delete">
+        <name>gpon0/3_onu003_vani1_1</name>
+      </interface>
+      <interface xmlns:nc="urn:ietf:params:xml:ns:netconf:base:1.0" nc:operation="delete">
+        <name>gpon0/3_onu003_veip_1</name>
+      </interface>
+      <interface xmlns:nc="urn:ietf:params:xml:ns:netconf:base:1.0" nc:operation="delete">
+        <name>gpon0/3_onu003_veip_1_c0200_any</name>
+      </interface>
+      <interface xmlns:nc="urn:ietf:params:xml:ns:netconf:base:1.0" nc:operation="delete">
+        <name>gpon0/3_onu003_veip_1_c2021_any</name>
+      </interface>
+      <interface xmlns:nc="urn:ietf:params:xml:ns:netconf:base:1.0" nc:operation="delete">
+        <name>gpon0/3_onu003_venet1_1</name>
+      </interface>
+    </interfaces>
+    <xpongemtcont xmlns="urn:bbf:yang:bbf-xpongemtcont">
+      <gemports>
+        <gemport xmlns:nc="urn:ietf:params:xml:ns:netconf:base:1.0" nc:operation="delete">
+          <name>gpon0/3_onu003_gem1_1</name>
+        </gemport>
+        <gemport xmlns:nc="urn:ietf:params:xml:ns:netconf:base:1.0" nc:operation="delete">
+          <name>gpon0/3_onu003_gem1_2</name>
+        </gemport>
+      </gemports>
+      <tconts>
+        <tcont xmlns:nc="urn:ietf:params:xml:ns:netconf:base:1.0" nc:operation="delete">
+          <name>gpon0/3_onu003_tcont1_1</name>
+        </tcont>
+        <tcont xmlns:nc="urn:ietf:params:xml:ns:netconf:base:1.0" nc:operation="delete">
+          <name>gpon0/3_onu003_tcont1_2</name>
+        </tcont>
+      </tconts>
+    </xpongemtcont>
+  </config>
+</edit-config>
+---
+<edit-config xmlns="urn:ietf:params:xml:ns:netconf:base:1.0" xmlns:nc="urn:ietf:params:xml:ns:netconf:base:1.0">
+  <target>
+    <candidate/>
+  </target>
+  <test-option>test-then-set</test-option>
+  <error-option>rollback-on-error</error-option>
+  <config>
+    <hardware xmlns="urn:ietf:params:xml:ns:yang:ietf-hardware">
+      <component xmlns:nc="urn:ietf:params:xml:ns:netconf:base:1.0" nc:operation="delete">
+        <name>gpon0/3_onu002</name>
+      </component>
+      <component xmlns:nc="urn:ietf:params:xml:ns:netconf:base:1.0" nc:operation="delete">
+        <name>gpon0/3_onu002_aniport1_1</name>
+      </component>
+      <component xmlns:nc="urn:ietf:params:xml:ns:netconf:base:1.0" nc:operation="delete">
+        <name>gpon0/3_onu002_cage1_1</name>
+      </component>
+      <component xmlns:nc="urn:ietf:params:xml:ns:netconf:base:1.0" nc:operation="delete">
+        <name>gpon0/3_onu002_card1</name>
+      </component>
+      <component xmlns:nc="urn:ietf:params:xml:ns:netconf:base:1.0" nc:operation="delete">
+        <name>gpon0/3_onu002_sfp1_1</name>
+      </component>
+    </hardware>
+    <forwarding xmlns="urn:bbf:yang:bbf-l2-forwarding">
+      <forwarders>
+        <forwarder>
+          <name>fwd.vlan200.cli.attach</name>
+          <ports>
+            <port xmlns:nc="urn:ietf:params:xml:ns:netconf:base:1.0" nc:operation="delete">
+              <name>fwd_gpon0/3_onu002_o_venet1_1_c0200_any</name>
+            </port>
+          </ports>
+        </forwarder>
+        <forwarder>
+          <name>fwd.vlan2021.cli.attach</name>
+          <ports>
+            <port xmlns:nc="urn:ietf:params:xml:ns:netconf:base:1.0" nc:operation="delete">
+              <name>fwd_gpon0/3_onu002_o_venet1_1_c2021_any</name>
+            </port>
+          </ports>
+        </forwarder>
+      </forwarders>
+    </forwarding>
+    <link-table xmlns="urn:bbf:yang:bbf-link-table">
+      <link-table xmlns:nc="urn:ietf:params:xml:ns:netconf:base:1.0" nc:operation="delete">
+        <from-interface>gpon0/3_onu002_ani1_1</from-interface>
+      </link-table>
+      <link-table xmlns:nc="urn:ietf:params:xml:ns:netconf:base:1.0" nc:operation="delete">
+        <from-interface>gpon0/3_onu002_veip_1</from-interface>
+      </link-table>
+    </link-table>
+    <interfaces xmlns="urn:ietf:params:xml:ns:yang:ietf-interfaces">
+      <interface xmlns:nc="urn:ietf:params:xml:ns:netconf:base:1.0" nc:operation="delete">
+        <name>gpon0/3_onu002_ani1_1</name>
+      </interface>
+      <interface xmlns:nc="urn:ietf:params:xml:ns:netconf:base:1.0" nc:operation="delete">
+        <name>gpon0/3_onu002_o_venet1_1_c0200_any</name>
+      </interface>
+      <interface xmlns:nc="urn:ietf:params:xml:ns:netconf:base:1.0" nc:operation="delete">
+        <name>gpon0/3_onu002_o_venet1_1_c2021_any</name>
+      </interface>
+      <interface xmlns:nc="urn:ietf:params:xml:ns:netconf:base:1.0" nc:operation="delete">
+        <name>gpon0/3_onu002_vani1_1</name>
+      </interface>
+      <interface xmlns:nc="urn:ietf:params:xml:ns:netconf:base:1.0" nc:operation="delete">
+        <name>gpon0/3_onu002_veip_1</name>
+      </interface>
+      <interface xmlns:nc="urn:ietf:params:xml:ns:netconf:base:1.0" nc:operation="delete">
+        <name>gpon0/3_onu002_veip_1_c0200_any</name>
+      </interface>
+      <interface xmlns:nc="urn:ietf:params:xml:ns:netconf:base:1.0" nc:operation="delete">
+        <name>gpon0/3_onu002_veip_1_c2021_any</name>
+      </interface>
+      <interface xmlns:nc="urn:ietf:params:xml:ns:netconf:base:1.0" nc:operation="delete">
+        <name>gpon0/3_onu002_venet1_1</name>
+      </interface>
+    </interfaces>
+    <xpongemtcont xmlns="urn:bbf:yang:bbf-xpongemtcont">
+      <gemports>
+        <gemport xmlns:nc="urn:ietf:params:xml:ns:netconf:base:1.0" nc:operation="delete">
+          <name>gpon0/3_onu002_gem1_1</name>
+        </gemport>
+        <gemport xmlns:nc="urn:ietf:params:xml:ns:netconf:base:1.0" nc:operation="delete">
+          <name>gpon0/3_onu002_gem1_2</name>
+        </gemport>
+      </gemports>
+      <tconts>
+        <tcont xmlns:nc="urn:ietf:params:xml:ns:netconf:base:1.0" nc:operation="delete">
+          <name>gpon0/3_onu002_tcont1_1</name>
+        </tcont>
+        <tcont xmlns:nc="urn:ietf:params:xml:ns:netconf:base:1.0" nc:operation="delete">
+          <name>gpon0/3_onu002_tcont1_2</name>
+        </tcont>
+      </tconts>
+    </xpongemtcont>
+  </config>
+</edit-config>
+---
+<edit-config xmlns="urn:ietf:params:xml:ns:netconf:base:1.0" xmlns:nc="urn:ietf:params:xml:ns:netconf:base:1.0">
+  <target>
+    <candidate/>
+  </target>
+  <test-option>test-then-set</test-option>
+  <error-option>rollback-on-error</error-option>
+  <config>
+    <hardware xmlns="urn:ietf:params:xml:ns:yang:ietf-hardware">
+      <component xmlns:nc="urn:ietf:params:xml:ns:netconf:base:1.0" nc:operation="delete">
+        <name>gpon0/3_onu001</name>
+      </component>
+      <component xmlns:nc="urn:ietf:params:xml:ns:netconf:base:1.0" nc:operation="delete">
+        <name>gpon0/3_onu001_aniport1_1</name>
+      </component>
+      <component xmlns:nc="urn:ietf:params:xml:ns:netconf:base:1.0" nc:operation="delete">
+        <name>gpon0/3_onu001_cage1_1</name>
+      </component>
+      <component xmlns:nc="urn:ietf:params:xml:ns:netconf:base:1.0" nc:operation="delete">
+        <name>gpon0/3_onu001_card1</name>
+      </component>
+      <component xmlns:nc="urn:ietf:params:xml:ns:netconf:base:1.0" nc:operation="delete">
+        <name>gpon0/3_onu001_sfp1_1</name>
+      </component>
+    </hardware>
+    <forwarding xmlns="urn:bbf:yang:bbf-l2-forwarding">
+      <forwarders>
+        <forwarder>
+          <name>fwd.vlan200.cli.attach</name>
+          <ports>
+            <port xmlns:nc="urn:ietf:params:xml:ns:netconf:base:1.0" nc:operation="delete">
+              <name>fwd_gpon0/3_onu001_o_venet1_1_c0200_any</name>
+            </port>
+          </ports>
+        </forwarder>
+        <forwarder>
+          <name>fwd.vlan2021.cli.attach</name>
+          <ports>
+            <port xmlns:nc="urn:ietf:params:xml:ns:netconf:base:1.0" nc:operation="delete">
+              <name>fwd_gpon0/3_onu001_o_venet1_1_c2021_any</name>
+            </port>
+          </ports>
+        </forwarder>
+      </forwarders>
+    </forwarding>
+    <link-table xmlns="urn:bbf:yang:bbf-link-table">
+      <link-table xmlns:nc="urn:ietf:params:xml:ns:netconf:base:1.0" nc:operation="delete">
+        <from-interface>gpon0/3_onu001_ani1_1</from-interface>
+      </link-table>
+      <link-table xmlns:nc="urn:ietf:params:xml:ns:netconf:base:1.0" nc:operation="delete">
+        <from-interface>gpon0/3_onu001_veip_1</from-interface>
+      </link-table>
+    </link-table>
+    <interfaces xmlns="urn:ietf:params:xml:ns:yang:ietf-interfaces">
+      <interface xmlns:nc="urn:ietf:params:xml:ns:netconf:base:1.0" nc:operation="delete">
+        <name>gpon0/3_onu001_ani1_1</name>
+      </interface>
+      <interface xmlns:nc="urn:ietf:params:xml:ns:netconf:base:1.0" nc:operation="delete">
+        <name>gpon0/3_onu001_o_venet1_1_c0200_any</name>
+      </interface>
+      <interface xmlns:nc="urn:ietf:params:xml:ns:netconf:base:1.0" nc:operation="delete">
+        <name>gpon0/3_onu001_o_venet1_1_c2021_any</name>
+      </interface>
+      <interface xmlns:nc="urn:ietf:params:xml:ns:netconf:base:1.0" nc:operation="delete">
+        <name>gpon0/3_onu001_vani1_1</name>
+      </interface>
+      <interface xmlns:nc="urn:ietf:params:xml:ns:netconf:base:1.0" nc:operation="delete">
+        <name>gpon0/3_onu001_veip_1</name>
+      </interface>
+      <interface xmlns:nc="urn:ietf:params:xml:ns:netconf:base:1.0" nc:operation="delete">
+        <name>gpon0/3_onu001_veip_1_c0200_any</name>
+      </interface>
+      <interface xmlns:nc="urn:ietf:params:xml:ns:netconf:base:1.0" nc:operation="delete">
+        <name>gpon0/3_onu001_veip_1_c2021_any</name>
+      </interface>
+      <interface xmlns:nc="urn:ietf:params:xml:ns:netconf:base:1.0" nc:operation="delete">
+        <name>gpon0/3_onu001_venet1_1</name>
+      </interface>
+    </interfaces>
+    <xpongemtcont xmlns="urn:bbf:yang:bbf-xpongemtcont">
+      <gemports>
+        <gemport xmlns:nc="urn:ietf:params:xml:ns:netconf:base:1.0" nc:operation="delete">
+          <name>gpon0/3_onu001_gem1_1</name>
+        </gemport>
+        <gemport xmlns:nc="urn:ietf:params:xml:ns:netconf:base:1.0" nc:operation="delete">
+          <name>gpon0/3_onu001_gem1_2</name>
+        </gemport>
+      </gemports>
+      <tconts>
+        <tcont xmlns:nc="urn:ietf:params:xml:ns:netconf:base:1.0" nc:operation="delete">
+          <name>gpon0/3_onu001_tcont1_1</name>
+        </tcont>
+        <tcont xmlns:nc="urn:ietf:params:xml:ns:netconf:base:1.0" nc:operation="delete">
+          <name>gpon0/3_onu001_tcont1_2</name>
+        </tcont>
+      </tconts>
+    </xpongemtcont>
+  </config>
+</edit-config>

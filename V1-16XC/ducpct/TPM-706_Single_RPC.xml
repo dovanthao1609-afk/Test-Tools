@@ -1,0 +1,2899 @@
+<rpc xmlns="urn:ietf:params:xml:ns:netconf:base:1.0" message-id="1">
+  <edit-config>
+    <target>
+      <candidate/>
+    </target>
+    <test-option>test-then-set</test-option>
+    <error-option>rollback-on-error</error-option>
+    <config>
+      <lag-system xmlns="urn:ieee:std:802.1AX:yang:ieee802-dot1ax">
+        <aggregating-system>
+          <agg-system>V1-16XC-E</agg-system>
+          <system-priority>1</system-priority>
+        </aggregating-system>
+      </lag-system>
+      <interfaces xmlns="urn:ietf:params:xml:ns:yang:ietf-interfaces">
+        <interface>
+          <name>eth0/19</name>
+          <aggregation-port xmlns="urn:ieee:std:802.1AX:yang:ieee802-dot1ax">
+            <aggregation-port-lacp>
+              <actor-admin-state>lacp-activity</actor-admin-state>
+              <actor-admin-key>1</actor-admin-key>
+            </aggregation-port-lacp>
+          </aggregation-port>
+        </interface>
+        <interface>
+          <name>eth0/20</name>
+          <aggregation-port xmlns="urn:ieee:std:802.1AX:yang:ieee802-dot1ax">
+            <aggregation-port-lacp>
+              <actor-admin-state>lacp-activity</actor-admin-state>
+              <actor-admin-key>1</actor-admin-key>
+            </aggregation-port-lacp>
+          </aggregation-port>
+        </interface>
+        <interface>
+          <name>po1</name>
+          <aggregator xmlns="urn:ieee:std:802.1AX:yang:ieee802-dot1ax">
+            <admin-state>up</admin-state>
+            <link-up-down-notification>enabled</link-up-down-notification>
+          </aggregator>
+        </interface>
+        <interface>
+          <name>uplink_po1.135</name>
+          <enabled>true</enabled>
+          <type xmlns:bbfift="urn:bbf:yang:bbf-if-type">bbfift:vlan-sub-interface</type>
+          <subif-lower-layer xmlns="urn:bbf:yang:bbf-sub-interfaces">
+            <interface>po1</interface>
+          </subif-lower-layer>
+          <inline-frame-processing xmlns="urn:bbf:yang:bbf-sub-interfaces">
+            <ingress-rule>
+              <rule>
+                <name>rule.tag</name>
+                <flexible-match>
+                  <match-criteria xmlns="urn:bbf:yang:bbf-sub-interface-tagging">
+                    <tag>
+                      <index>0</index>
+                      <dot1q-tag>
+                        <tag-type xmlns:bbf-dot1qt="urn:bbf:yang:bbf-dot1q-types">bbf-dot1qt:s-vlan</tag-type>
+                        <dei>any</dei>
+                        <vlan-id>135</vlan-id>
+                        <pbit>any</pbit>
+                      </dot1q-tag>
+                    </tag>
+                  </match-criteria>
+                </flexible-match>
+                <priority>1</priority>
+              </rule>
+            </ingress-rule>
+          </inline-frame-processing>
+          <interface-usage xmlns="urn:bbf:yang:bbf-interface-usage">
+            <interface-usage>network-port</interface-usage>
+          </interface-usage>
+        </interface>
+        <interface>
+          <name>uplink_po1.200</name>
+          <enabled>true</enabled>
+          <type xmlns:bbfift="urn:bbf:yang:bbf-if-type">bbfift:vlan-sub-interface</type>
+          <subif-lower-layer xmlns="urn:bbf:yang:bbf-sub-interfaces">
+            <interface>po1</interface>
+          </subif-lower-layer>
+          <inline-frame-processing xmlns="urn:bbf:yang:bbf-sub-interfaces">
+            <ingress-rule>
+              <rule>
+                <name>rule.tag</name>
+                <flexible-match>
+                  <match-criteria xmlns="urn:bbf:yang:bbf-sub-interface-tagging">
+                    <tag>
+                      <index>0</index>
+                      <dot1q-tag>
+                        <tag-type xmlns:bbf-dot1qt="urn:bbf:yang:bbf-dot1q-types">bbf-dot1qt:s-vlan</tag-type>
+                        <dei>any</dei>
+                        <vlan-id>200</vlan-id>
+                        <pbit>any</pbit>
+                      </dot1q-tag>
+                    </tag>
+                  </match-criteria>
+                </flexible-match>
+                <priority>1</priority>
+              </rule>
+            </ingress-rule>
+          </inline-frame-processing>
+          <interface-usage xmlns="urn:bbf:yang:bbf-interface-usage">
+            <interface-usage>network-port</interface-usage>
+          </interface-usage>
+        </interface>
+        <interface>
+          <name>uplink_po1.2021</name>
+          <enabled>true</enabled>
+          <type xmlns:bbfift="urn:bbf:yang:bbf-if-type">bbfift:vlan-sub-interface</type>
+          <subif-lower-layer xmlns="urn:bbf:yang:bbf-sub-interfaces">
+            <interface>po1</interface>
+          </subif-lower-layer>
+          <inline-frame-processing xmlns="urn:bbf:yang:bbf-sub-interfaces">
+            <ingress-rule>
+              <rule>
+                <name>rule.tag</name>
+                <flexible-match>
+                  <match-criteria xmlns="urn:bbf:yang:bbf-sub-interface-tagging">
+                    <tag>
+                      <index>0</index>
+                      <dot1q-tag>
+                        <tag-type xmlns:bbf-dot1qt="urn:bbf:yang:bbf-dot1q-types">bbf-dot1qt:s-vlan</tag-type>
+                        <dei>any</dei>
+                        <vlan-id>2021</vlan-id>
+                        <pbit>any</pbit>
+                      </dot1q-tag>
+                    </tag>
+                  </match-criteria>
+                </flexible-match>
+                <priority>1</priority>
+              </rule>
+            </ingress-rule>
+          </inline-frame-processing>
+          <interface-usage xmlns="urn:bbf:yang:bbf-interface-usage">
+            <interface-usage>network-port</interface-usage>
+          </interface-usage>
+        </interface>
+        <interface>
+          <name>CG_03_gpon</name>
+          <enabled>true</enabled>
+          <type xmlns:bbf-xponift="urn:bbf:yang:bbf-xpon-if-type">bbf-xponift:channel-group</type>
+          <channel-group xmlns="urn:bbf:yang:bbf-xpon">
+            <raman-mitigation>raman-none</raman-mitigation>
+            <polling-period>100</polling-period>
+            <system-id>00000</system-id>
+            <pon-pools>
+              <pon-pool>
+                <name>pool1</name>
+                <channel-termination-ref>gpon0/3</channel-termination-ref>
+              </pon-pool>
+            </pon-pools>
+          </channel-group>
+        </interface>
+        <interface>
+          <name>CG_03_gpon.CPart</name>
+          <enabled>true</enabled>
+          <type xmlns:bbf-xponift="urn:bbf:yang:bbf-xpon-if-type">bbf-xponift:channel-partition</type>
+          <tm-root xmlns="urn:bbf:yang:bbf-qos-traffic-mngt">
+            <child-scheduler-nodes xmlns="urn:bbf:yang:bbf-qos-enhanced-scheduling">
+              <name>NODE_DEF</name>
+            </child-scheduler-nodes>
+            <scheduler-node xmlns="urn:bbf:yang:bbf-qos-enhanced-scheduling">
+              <name>NODE_DEF</name>
+              <queue>
+                <local-queue-id>0</local-queue-id>
+              </queue>
+              <queue>
+                <local-queue-id>1</local-queue-id>
+              </queue>
+              <queue>
+                <local-queue-id>2</local-queue-id>
+              </queue>
+              <queue>
+                <local-queue-id>3</local-queue-id>
+              </queue>
+              <queue>
+                <local-queue-id>4</local-queue-id>
+              </queue>
+              <queue>
+                <local-queue-id>5</local-queue-id>
+              </queue>
+              <queue>
+                <local-queue-id>6</local-queue-id>
+              </queue>
+              <queue>
+                <local-queue-id>7</local-queue-id>
+              </queue>
+              <scheduling-level>1</scheduling-level>
+            </scheduler-node>
+          </tm-root>
+          <channel-partition xmlns="urn:bbf:yang:bbf-xpon">
+            <channel-partition-index>1</channel-partition-index>
+            <maximum-differential-xpon-distance>20</maximum-differential-xpon-distance>
+            <authentication-method>serial-number</authentication-method>
+            <closest-onu-distance>0</closest-onu-distance>
+            <multicast-aes-indicator>false</multicast-aes-indicator>
+            <channel-group-ref>CG_03_gpon</channel-group-ref>
+            <downstream-fec>true</downstream-fec>
+          </channel-partition>
+        </interface>
+        <interface>
+          <name>CG_03_gpon.CPart.CPair</name>
+          <enabled>true</enabled>
+          <type xmlns:bbf-xponift="urn:bbf:yang:bbf-xpon-if-type">bbf-xponift:channel-pair</type>
+          <channel-pair xmlns="urn:bbf:yang:bbf-xpon">
+            <channel-pair-type xmlns:bbf-xpon-types="urn:bbf:yang:bbf-xpon-types">bbf-xpon-types:gpon</channel-pair-type>
+            <channel-partition-ref>CG_03_gpon.CPart</channel-partition-ref>
+            <channel-group-ref>CG_03_gpon</channel-group-ref>
+          </channel-pair>
+        </interface>
+        <interface>
+          <name>gpon0/3</name>
+          <type xmlns:bbf-xponift="urn:bbf:yang:bbf-xpon-if-type">bbf-xponift:channel-termination</type>
+          <enabled>true</enabled>
+          <hardware-component xmlns="urn:bbf:yang:bbf-hardware">
+            <port-layer-if>gpon0/3_port</port-layer-if>
+          </hardware-component>
+          <channel-termination xmlns="urn:bbf:yang:bbf-xpon">
+            <channel-termination-type xmlns:bbf-xpon-types="urn:bbf:yang:bbf-xpon-types">bbf-xpon-types:gpon</channel-termination-type>
+            <ber-calc-period>10</ber-calc-period>
+            <channel-pair-ref>CG_03_gpon.CPart.CPair</channel-pair-ref>
+          </channel-termination>
+        </interface>
+        <interface>
+          <name>gpon0/3_onu001_ani1_1</name>
+          <enabled>true</enabled>
+          <type xmlns:bbf-xponift="urn:bbf:yang:bbf-xpon-if-type">bbf-xponift:ani</type>
+          <hardware-component xmlns="urn:bbf:yang:bbf-hardware">
+            <port-layer-if>gpon0/3_onu001_aniport1_1</port-layer-if>
+          </hardware-component>
+          <ani xmlns="urn:bbf:yang:bbf-xponani">
+            <management-gemport-aes-indicator>false</management-gemport-aes-indicator>
+            <onu-id>1</onu-id>
+            <upstream-fec>true</upstream-fec>
+          </ani>
+        </interface>
+        <interface>
+          <name>gpon0/3_onu001_o_venet1_1_c0200_any</name>
+          <enabled>true</enabled>
+          <type xmlns:bbfift="urn:bbf:yang:bbf-if-type">bbfift:vlan-sub-interface</type>
+          <subif-lower-layer xmlns="urn:bbf:yang:bbf-sub-interfaces">
+            <interface>gpon0/3_onu001_venet1_1</interface>
+          </subif-lower-layer>
+          <inline-frame-processing xmlns="urn:bbf:yang:bbf-sub-interfaces">
+            <ingress-rule>
+              <rule>
+                <name>rule_1</name>
+                <flexible-match>
+                  <match-criteria xmlns="urn:bbf:yang:bbf-sub-interface-tagging">
+                    <tag>
+                      <index>0</index>
+                      <dot1q-tag>
+                        <tag-type xmlns:bbf-dot1qt="urn:bbf:yang:bbf-dot1q-types">bbf-dot1qt:c-vlan</tag-type>
+                        <dei>any</dei>
+                        <vlan-id>200</vlan-id>
+                        <pbit>any</pbit>
+                      </dot1q-tag>
+                    </tag>
+                  </match-criteria>
+                </flexible-match>
+                <priority>100</priority>
+              </rule>
+            </ingress-rule>
+          </inline-frame-processing>
+          <l2-dhcpv4-relay xmlns="urn:bbf:yang:bbf-l2-dhcpv4-relay">
+            <enable>true</enable>
+            <profile-ref>DHCP_V4_PROFILE</profile-ref>
+            <trusted-port>false</trusted-port>
+          </l2-dhcpv4-relay>
+          <dhcpv6-ldra xmlns="urn:bbf:yang:bbf-ldra">
+            <enable>true</enable>
+            <profile-ref>DHCP_V6_PROFILE</profile-ref>
+            <trusted-port>false</trusted-port>
+          </dhcpv6-ldra>
+          <pppoe xmlns="urn:bbf:yang:bbf-pppoe-intermediate-agent">
+            <enable>true</enable>
+            <profile-ref>PPPOE_IA</profile-ref>
+          </pppoe>
+        </interface>
+        <interface>
+          <name>gpon0/3_onu001_o_venet1_1_c2021_any</name>
+          <enabled>true</enabled>
+          <type xmlns:bbfift="urn:bbf:yang:bbf-if-type">bbfift:vlan-sub-interface</type>
+          <subif-lower-layer xmlns="urn:bbf:yang:bbf-sub-interfaces">
+            <interface>gpon0/3_onu001_venet1_1</interface>
+          </subif-lower-layer>
+          <inline-frame-processing xmlns="urn:bbf:yang:bbf-sub-interfaces">
+            <ingress-rule>
+              <rule>
+                <name>rule_1</name>
+                <flexible-match>
+                  <match-criteria xmlns="urn:bbf:yang:bbf-sub-interface-tagging">
+                    <tag>
+                      <index>0</index>
+                      <dot1q-tag>
+                        <tag-type xmlns:bbf-dot1qt="urn:bbf:yang:bbf-dot1q-types">bbf-dot1qt:c-vlan</tag-type>
+                        <dei>any</dei>
+                        <vlan-id>2021</vlan-id>
+                        <pbit>any</pbit>
+                      </dot1q-tag>
+                    </tag>
+                  </match-criteria>
+                </flexible-match>
+                <priority>100</priority>
+              </rule>
+            </ingress-rule>
+          </inline-frame-processing>
+          <l2-dhcpv4-relay xmlns="urn:bbf:yang:bbf-l2-dhcpv4-relay">
+            <enable>true</enable>
+            <profile-ref>DHCP_V4_PROFILE</profile-ref>
+            <trusted-port>false</trusted-port>
+          </l2-dhcpv4-relay>
+          <dhcpv6-ldra xmlns="urn:bbf:yang:bbf-ldra">
+            <enable>true</enable>
+            <profile-ref>DHCP_V6_PROFILE</profile-ref>
+            <trusted-port>false</trusted-port>
+          </dhcpv6-ldra>
+          <pppoe xmlns="urn:bbf:yang:bbf-pppoe-intermediate-agent">
+            <enable>true</enable>
+            <profile-ref>PPPOE_IA</profile-ref>
+          </pppoe>
+        </interface>
+        <interface>
+          <name>gpon0/3_onu001_vani1_1</name>
+          <type xmlns:bbf-xponift="urn:bbf:yang:bbf-xpon-if-type">bbf-xponift:v-ani</type>
+          <v-ani xmlns="urn:bbf:yang:bbf-xponvani">
+            <channel-partition>CG_03_gpon.CPart</channel-partition>
+            <preferred-channel-pair>CG_03_gpon.CPart.CPair</preferred-channel-pair>
+            <expected-serial-number>ZNTS0544AC53</expected-serial-number>
+            <onu-id>1</onu-id>
+            <upstream-fec>true</upstream-fec>
+          </v-ani>
+        </interface>
+        <interface>
+          <name>gpon0/3_onu001_veip_1</name>
+          <enabled>true</enabled>
+          <type xmlns:bbf-xponift="urn:bbf:yang:bbf-xpon-if-type">bbf-xponift:onu-v-vrefpoint</type>
+          <onu-v-vrefpoint xmlns="urn:bbf:yang:bbf-xponani">
+            <related-onu>gpon0/3_onu001_ani1_1</related-onu>
+          </onu-v-vrefpoint>
+        </interface>
+        <interface>
+          <name>gpon0/3_onu001_veip_1_c0200_any</name>
+          <enabled>true</enabled>
+          <type xmlns:bbfift="urn:bbf:yang:bbf-if-type">bbfift:vlan-sub-interface</type>
+          <subif-lower-layer xmlns="urn:bbf:yang:bbf-sub-interfaces">
+            <interface>gpon0/3_onu001_veip_1</interface>
+          </subif-lower-layer>
+          <inline-frame-processing xmlns="urn:bbf:yang:bbf-sub-interfaces">
+            <ingress-rule>
+              <rule>
+                <name>rule_1</name>
+                <flexible-match>
+                  <match-criteria xmlns="urn:bbf:yang:bbf-sub-interface-tagging">
+                    <tag>
+                      <index>0</index>
+                      <dot1q-tag>
+                        <tag-type xmlns:bbf-dot1qt="urn:bbf:yang:bbf-dot1q-types">bbf-dot1qt:c-vlan</tag-type>
+                        <dei>any</dei>
+                        <vlan-id>200</vlan-id>
+                        <pbit>any</pbit>
+                      </dot1q-tag>
+                    </tag>
+                  </match-criteria>
+                </flexible-match>
+                <priority>100</priority>
+              </rule>
+            </ingress-rule>
+          </inline-frame-processing>
+        </interface>
+        <interface>
+          <name>gpon0/3_onu001_veip_1_c2021_any</name>
+          <enabled>true</enabled>
+          <type xmlns:bbfift="urn:bbf:yang:bbf-if-type">bbfift:vlan-sub-interface</type>
+          <subif-lower-layer xmlns="urn:bbf:yang:bbf-sub-interfaces">
+            <interface>gpon0/3_onu001_veip_1</interface>
+          </subif-lower-layer>
+          <inline-frame-processing xmlns="urn:bbf:yang:bbf-sub-interfaces">
+            <ingress-rule>
+              <rule>
+                <name>rule_1</name>
+                <flexible-match>
+                  <match-criteria xmlns="urn:bbf:yang:bbf-sub-interface-tagging">
+                    <tag>
+                      <index>0</index>
+                      <dot1q-tag>
+                        <tag-type xmlns:bbf-dot1qt="urn:bbf:yang:bbf-dot1q-types">bbf-dot1qt:c-vlan</tag-type>
+                        <dei>any</dei>
+                        <vlan-id>2021</vlan-id>
+                        <pbit>any</pbit>
+                      </dot1q-tag>
+                    </tag>
+                  </match-criteria>
+                </flexible-match>
+                <priority>100</priority>
+              </rule>
+            </ingress-rule>
+          </inline-frame-processing>
+        </interface>
+        <interface>
+          <name>gpon0/3_onu001_venet1_1</name>
+          <type xmlns:bbf-xponift="urn:bbf:yang:bbf-xpon-if-type">bbf-xponift:olt-v-enet</type>
+          <olt-v-enet xmlns="urn:bbf:yang:bbf-xponvani">
+            <lower-layer-interface>gpon0/3_onu001_vani1_1</lower-layer-interface>
+          </olt-v-enet>
+        </interface>
+        <interface>
+          <name>gpon0/3_onu002_ani1_1</name>
+          <enabled>true</enabled>
+          <type xmlns:bbf-xponift="urn:bbf:yang:bbf-xpon-if-type">bbf-xponift:ani</type>
+          <hardware-component xmlns="urn:bbf:yang:bbf-hardware">
+            <port-layer-if>gpon0/3_onu002_aniport1_1</port-layer-if>
+          </hardware-component>
+          <ani xmlns="urn:bbf:yang:bbf-xponani">
+            <management-gemport-aes-indicator>false</management-gemport-aes-indicator>
+            <onu-id>2</onu-id>
+            <upstream-fec>true</upstream-fec>
+          </ani>
+        </interface>
+        <interface>
+          <name>gpon0/3_onu002_o_venet1_1_c0200_any</name>
+          <enabled>true</enabled>
+          <type xmlns:bbfift="urn:bbf:yang:bbf-if-type">bbfift:vlan-sub-interface</type>
+          <subif-lower-layer xmlns="urn:bbf:yang:bbf-sub-interfaces">
+            <interface>gpon0/3_onu002_venet1_1</interface>
+          </subif-lower-layer>
+          <inline-frame-processing xmlns="urn:bbf:yang:bbf-sub-interfaces">
+            <ingress-rule>
+              <rule>
+                <name>rule_1</name>
+                <flexible-match>
+                  <match-criteria xmlns="urn:bbf:yang:bbf-sub-interface-tagging">
+                    <tag>
+                      <index>0</index>
+                      <dot1q-tag>
+                        <tag-type xmlns:bbf-dot1qt="urn:bbf:yang:bbf-dot1q-types">bbf-dot1qt:c-vlan</tag-type>
+                        <dei>any</dei>
+                        <vlan-id>200</vlan-id>
+                        <pbit>any</pbit>
+                      </dot1q-tag>
+                    </tag>
+                  </match-criteria>
+                </flexible-match>
+                <priority>100</priority>
+              </rule>
+            </ingress-rule>
+          </inline-frame-processing>
+          <l2-dhcpv4-relay xmlns="urn:bbf:yang:bbf-l2-dhcpv4-relay">
+            <enable>true</enable>
+            <profile-ref>DHCP_V4_PROFILE</profile-ref>
+            <trusted-port>false</trusted-port>
+          </l2-dhcpv4-relay>
+          <dhcpv6-ldra xmlns="urn:bbf:yang:bbf-ldra">
+            <enable>true</enable>
+            <profile-ref>DHCP_V6_PROFILE</profile-ref>
+            <trusted-port>false</trusted-port>
+          </dhcpv6-ldra>
+          <pppoe xmlns="urn:bbf:yang:bbf-pppoe-intermediate-agent">
+            <enable>true</enable>
+            <profile-ref>PPPOE_IA</profile-ref>
+          </pppoe>
+        </interface>
+        <interface>
+          <name>gpon0/3_onu002_o_venet1_1_c2021_any</name>
+          <enabled>true</enabled>
+          <type xmlns:bbfift="urn:bbf:yang:bbf-if-type">bbfift:vlan-sub-interface</type>
+          <subif-lower-layer xmlns="urn:bbf:yang:bbf-sub-interfaces">
+            <interface>gpon0/3_onu002_venet1_1</interface>
+          </subif-lower-layer>
+          <inline-frame-processing xmlns="urn:bbf:yang:bbf-sub-interfaces">
+            <ingress-rule>
+              <rule>
+                <name>rule_1</name>
+                <flexible-match>
+                  <match-criteria xmlns="urn:bbf:yang:bbf-sub-interface-tagging">
+                    <tag>
+                      <index>0</index>
+                      <dot1q-tag>
+                        <tag-type xmlns:bbf-dot1qt="urn:bbf:yang:bbf-dot1q-types">bbf-dot1qt:c-vlan</tag-type>
+                        <dei>any</dei>
+                        <vlan-id>2021</vlan-id>
+                        <pbit>any</pbit>
+                      </dot1q-tag>
+                    </tag>
+                  </match-criteria>
+                </flexible-match>
+                <priority>100</priority>
+              </rule>
+            </ingress-rule>
+          </inline-frame-processing>
+          <l2-dhcpv4-relay xmlns="urn:bbf:yang:bbf-l2-dhcpv4-relay">
+            <enable>true</enable>
+            <profile-ref>DHCP_V4_PROFILE</profile-ref>
+            <trusted-port>false</trusted-port>
+          </l2-dhcpv4-relay>
+          <dhcpv6-ldra xmlns="urn:bbf:yang:bbf-ldra">
+            <enable>true</enable>
+            <profile-ref>DHCP_V6_PROFILE</profile-ref>
+            <trusted-port>false</trusted-port>
+          </dhcpv6-ldra>
+          <pppoe xmlns="urn:bbf:yang:bbf-pppoe-intermediate-agent">
+            <enable>true</enable>
+            <profile-ref>PPPOE_IA</profile-ref>
+          </pppoe>
+        </interface>
+        <interface>
+          <name>gpon0/3_onu002_vani1_1</name>
+          <type xmlns:bbf-xponift="urn:bbf:yang:bbf-xpon-if-type">bbf-xponift:v-ani</type>
+          <v-ani xmlns="urn:bbf:yang:bbf-xponvani">
+            <channel-partition>CG_03_gpon.CPart</channel-partition>
+            <preferred-channel-pair>CG_03_gpon.CPart.CPair</preferred-channel-pair>
+            <expected-serial-number>ZNTS0544AC93</expected-serial-number>
+            <onu-id>2</onu-id>
+            <upstream-fec>true</upstream-fec>
+          </v-ani>
+        </interface>
+        <interface>
+          <name>gpon0/3_onu002_veip_1</name>
+          <enabled>true</enabled>
+          <type xmlns:bbf-xponift="urn:bbf:yang:bbf-xpon-if-type">bbf-xponift:onu-v-vrefpoint</type>
+          <onu-v-vrefpoint xmlns="urn:bbf:yang:bbf-xponani">
+            <related-onu>gpon0/3_onu002_ani1_1</related-onu>
+          </onu-v-vrefpoint>
+        </interface>
+        <interface>
+          <name>gpon0/3_onu002_veip_1_c0200_any</name>
+          <enabled>true</enabled>
+          <type xmlns:bbfift="urn:bbf:yang:bbf-if-type">bbfift:vlan-sub-interface</type>
+          <subif-lower-layer xmlns="urn:bbf:yang:bbf-sub-interfaces">
+            <interface>gpon0/3_onu002_veip_1</interface>
+          </subif-lower-layer>
+          <inline-frame-processing xmlns="urn:bbf:yang:bbf-sub-interfaces">
+            <ingress-rule>
+              <rule>
+                <name>rule_1</name>
+                <flexible-match>
+                  <match-criteria xmlns="urn:bbf:yang:bbf-sub-interface-tagging">
+                    <tag>
+                      <index>0</index>
+                      <dot1q-tag>
+                        <tag-type xmlns:bbf-dot1qt="urn:bbf:yang:bbf-dot1q-types">bbf-dot1qt:c-vlan</tag-type>
+                        <dei>any</dei>
+                        <vlan-id>200</vlan-id>
+                        <pbit>any</pbit>
+                      </dot1q-tag>
+                    </tag>
+                  </match-criteria>
+                </flexible-match>
+                <priority>100</priority>
+              </rule>
+            </ingress-rule>
+          </inline-frame-processing>
+        </interface>
+        <interface>
+          <name>gpon0/3_onu002_veip_1_c2021_any</name>
+          <enabled>true</enabled>
+          <type xmlns:bbfift="urn:bbf:yang:bbf-if-type">bbfift:vlan-sub-interface</type>
+          <subif-lower-layer xmlns="urn:bbf:yang:bbf-sub-interfaces">
+            <interface>gpon0/3_onu002_veip_1</interface>
+          </subif-lower-layer>
+          <inline-frame-processing xmlns="urn:bbf:yang:bbf-sub-interfaces">
+            <ingress-rule>
+              <rule>
+                <name>rule_1</name>
+                <flexible-match>
+                  <match-criteria xmlns="urn:bbf:yang:bbf-sub-interface-tagging">
+                    <tag>
+                      <index>0</index>
+                      <dot1q-tag>
+                        <tag-type xmlns:bbf-dot1qt="urn:bbf:yang:bbf-dot1q-types">bbf-dot1qt:c-vlan</tag-type>
+                        <dei>any</dei>
+                        <vlan-id>2021</vlan-id>
+                        <pbit>any</pbit>
+                      </dot1q-tag>
+                    </tag>
+                  </match-criteria>
+                </flexible-match>
+                <priority>100</priority>
+              </rule>
+            </ingress-rule>
+          </inline-frame-processing>
+        </interface>
+        <interface>
+          <name>gpon0/3_onu002_venet1_1</name>
+          <type xmlns:bbf-xponift="urn:bbf:yang:bbf-xpon-if-type">bbf-xponift:olt-v-enet</type>
+          <olt-v-enet xmlns="urn:bbf:yang:bbf-xponvani">
+            <lower-layer-interface>gpon0/3_onu002_vani1_1</lower-layer-interface>
+          </olt-v-enet>
+        </interface>
+        <interface>
+          <name>gpon0/3_onu003_ani1_1</name>
+          <enabled>true</enabled>
+          <type xmlns:bbf-xponift="urn:bbf:yang:bbf-xpon-if-type">bbf-xponift:ani</type>
+          <hardware-component xmlns="urn:bbf:yang:bbf-hardware">
+            <port-layer-if>gpon0/3_onu003_aniport1_1</port-layer-if>
+          </hardware-component>
+          <ani xmlns="urn:bbf:yang:bbf-xponani">
+            <management-gemport-aes-indicator>false</management-gemport-aes-indicator>
+            <onu-id>3</onu-id>
+            <upstream-fec>true</upstream-fec>
+          </ani>
+        </interface>
+        <interface>
+          <name>gpon0/3_onu003_o_venet1_1_c0200_any</name>
+          <enabled>true</enabled>
+          <type xmlns:bbfift="urn:bbf:yang:bbf-if-type">bbfift:vlan-sub-interface</type>
+          <subif-lower-layer xmlns="urn:bbf:yang:bbf-sub-interfaces">
+            <interface>gpon0/3_onu003_venet1_1</interface>
+          </subif-lower-layer>
+          <inline-frame-processing xmlns="urn:bbf:yang:bbf-sub-interfaces">
+            <ingress-rule>
+              <rule>
+                <name>rule_1</name>
+                <flexible-match>
+                  <match-criteria xmlns="urn:bbf:yang:bbf-sub-interface-tagging">
+                    <tag>
+                      <index>0</index>
+                      <dot1q-tag>
+                        <tag-type xmlns:bbf-dot1qt="urn:bbf:yang:bbf-dot1q-types">bbf-dot1qt:c-vlan</tag-type>
+                        <dei>any</dei>
+                        <vlan-id>200</vlan-id>
+                        <pbit>any</pbit>
+                      </dot1q-tag>
+                    </tag>
+                  </match-criteria>
+                </flexible-match>
+                <priority>100</priority>
+              </rule>
+            </ingress-rule>
+          </inline-frame-processing>
+          <l2-dhcpv4-relay xmlns="urn:bbf:yang:bbf-l2-dhcpv4-relay">
+            <enable>true</enable>
+            <profile-ref>DHCP_V4_PROFILE</profile-ref>
+            <trusted-port>false</trusted-port>
+          </l2-dhcpv4-relay>
+          <dhcpv6-ldra xmlns="urn:bbf:yang:bbf-ldra">
+            <enable>true</enable>
+            <profile-ref>DHCP_V6_PROFILE</profile-ref>
+            <trusted-port>false</trusted-port>
+          </dhcpv6-ldra>
+          <pppoe xmlns="urn:bbf:yang:bbf-pppoe-intermediate-agent">
+            <enable>true</enable>
+            <profile-ref>PPPOE_IA</profile-ref>
+          </pppoe>
+        </interface>
+        <interface>
+          <name>gpon0/3_onu003_o_venet1_1_c2021_any</name>
+          <enabled>true</enabled>
+          <type xmlns:bbfift="urn:bbf:yang:bbf-if-type">bbfift:vlan-sub-interface</type>
+          <subif-lower-layer xmlns="urn:bbf:yang:bbf-sub-interfaces">
+            <interface>gpon0/3_onu003_venet1_1</interface>
+          </subif-lower-layer>
+          <inline-frame-processing xmlns="urn:bbf:yang:bbf-sub-interfaces">
+            <ingress-rule>
+              <rule>
+                <name>rule_1</name>
+                <flexible-match>
+                  <match-criteria xmlns="urn:bbf:yang:bbf-sub-interface-tagging">
+                    <tag>
+                      <index>0</index>
+                      <dot1q-tag>
+                        <tag-type xmlns:bbf-dot1qt="urn:bbf:yang:bbf-dot1q-types">bbf-dot1qt:c-vlan</tag-type>
+                        <dei>any</dei>
+                        <vlan-id>2021</vlan-id>
+                        <pbit>any</pbit>
+                      </dot1q-tag>
+                    </tag>
+                  </match-criteria>
+                </flexible-match>
+                <priority>100</priority>
+              </rule>
+            </ingress-rule>
+          </inline-frame-processing>
+          <l2-dhcpv4-relay xmlns="urn:bbf:yang:bbf-l2-dhcpv4-relay">
+            <enable>true</enable>
+            <profile-ref>DHCP_V4_PROFILE</profile-ref>
+            <trusted-port>false</trusted-port>
+          </l2-dhcpv4-relay>
+          <dhcpv6-ldra xmlns="urn:bbf:yang:bbf-ldra">
+            <enable>true</enable>
+            <profile-ref>DHCP_V6_PROFILE</profile-ref>
+            <trusted-port>false</trusted-port>
+          </dhcpv6-ldra>
+          <pppoe xmlns="urn:bbf:yang:bbf-pppoe-intermediate-agent">
+            <enable>true</enable>
+            <profile-ref>PPPOE_IA</profile-ref>
+          </pppoe>
+        </interface>
+        <interface>
+          <name>gpon0/3_onu003_vani1_1</name>
+          <type xmlns:bbf-xponift="urn:bbf:yang:bbf-xpon-if-type">bbf-xponift:v-ani</type>
+          <v-ani xmlns="urn:bbf:yang:bbf-xponvani">
+            <channel-partition>CG_03_gpon.CPart</channel-partition>
+            <preferred-channel-pair>CG_03_gpon.CPart.CPair</preferred-channel-pair>
+            <expected-serial-number>ZNTS0544AC55</expected-serial-number>
+            <onu-id>3</onu-id>
+            <upstream-fec>true</upstream-fec>
+          </v-ani>
+        </interface>
+        <interface>
+          <name>gpon0/3_onu003_veip_1</name>
+          <enabled>true</enabled>
+          <type xmlns:bbf-xponift="urn:bbf:yang:bbf-xpon-if-type">bbf-xponift:onu-v-vrefpoint</type>
+          <onu-v-vrefpoint xmlns="urn:bbf:yang:bbf-xponani">
+            <related-onu>gpon0/3_onu003_ani1_1</related-onu>
+          </onu-v-vrefpoint>
+        </interface>
+        <interface>
+          <name>gpon0/3_onu003_veip_1_c0200_any</name>
+          <enabled>true</enabled>
+          <type xmlns:bbfift="urn:bbf:yang:bbf-if-type">bbfift:vlan-sub-interface</type>
+          <subif-lower-layer xmlns="urn:bbf:yang:bbf-sub-interfaces">
+            <interface>gpon0/3_onu003_veip_1</interface>
+          </subif-lower-layer>
+          <inline-frame-processing xmlns="urn:bbf:yang:bbf-sub-interfaces">
+            <ingress-rule>
+              <rule>
+                <name>rule_1</name>
+                <flexible-match>
+                  <match-criteria xmlns="urn:bbf:yang:bbf-sub-interface-tagging">
+                    <tag>
+                      <index>0</index>
+                      <dot1q-tag>
+                        <tag-type xmlns:bbf-dot1qt="urn:bbf:yang:bbf-dot1q-types">bbf-dot1qt:c-vlan</tag-type>
+                        <dei>any</dei>
+                        <vlan-id>200</vlan-id>
+                        <pbit>any</pbit>
+                      </dot1q-tag>
+                    </tag>
+                  </match-criteria>
+                </flexible-match>
+                <priority>100</priority>
+              </rule>
+            </ingress-rule>
+          </inline-frame-processing>
+        </interface>
+        <interface>
+          <name>gpon0/3_onu003_veip_1_c2021_any</name>
+          <enabled>true</enabled>
+          <type xmlns:bbfift="urn:bbf:yang:bbf-if-type">bbfift:vlan-sub-interface</type>
+          <subif-lower-layer xmlns="urn:bbf:yang:bbf-sub-interfaces">
+            <interface>gpon0/3_onu003_veip_1</interface>
+          </subif-lower-layer>
+          <inline-frame-processing xmlns="urn:bbf:yang:bbf-sub-interfaces">
+            <ingress-rule>
+              <rule>
+                <name>rule_1</name>
+                <flexible-match>
+                  <match-criteria xmlns="urn:bbf:yang:bbf-sub-interface-tagging">
+                    <tag>
+                      <index>0</index>
+                      <dot1q-tag>
+                        <tag-type xmlns:bbf-dot1qt="urn:bbf:yang:bbf-dot1q-types">bbf-dot1qt:c-vlan</tag-type>
+                        <dei>any</dei>
+                        <vlan-id>2021</vlan-id>
+                        <pbit>any</pbit>
+                      </dot1q-tag>
+                    </tag>
+                  </match-criteria>
+                </flexible-match>
+                <priority>100</priority>
+              </rule>
+            </ingress-rule>
+          </inline-frame-processing>
+        </interface>
+        <interface>
+          <name>gpon0/3_onu003_venet1_1</name>
+          <type xmlns:bbf-xponift="urn:bbf:yang:bbf-xpon-if-type">bbf-xponift:olt-v-enet</type>
+          <olt-v-enet xmlns="urn:bbf:yang:bbf-xponvani">
+            <lower-layer-interface>gpon0/3_onu003_vani1_1</lower-layer-interface>
+          </olt-v-enet>
+        </interface>
+        <interface>
+          <name>gpon0/3_onu004_ani1_1</name>
+          <enabled>true</enabled>
+          <type xmlns:bbf-xponift="urn:bbf:yang:bbf-xpon-if-type">bbf-xponift:ani</type>
+          <hardware-component xmlns="urn:bbf:yang:bbf-hardware">
+            <port-layer-if>gpon0/3_onu004_aniport1_1</port-layer-if>
+          </hardware-component>
+          <ani xmlns="urn:bbf:yang:bbf-xponani">
+            <management-gemport-aes-indicator>false</management-gemport-aes-indicator>
+            <onu-id>4</onu-id>
+            <upstream-fec>true</upstream-fec>
+          </ani>
+        </interface>
+        <interface>
+          <name>gpon0/3_onu004_o_venet1_1_c0200_any</name>
+          <enabled>true</enabled>
+          <type xmlns:bbfift="urn:bbf:yang:bbf-if-type">bbfift:vlan-sub-interface</type>
+          <subif-lower-layer xmlns="urn:bbf:yang:bbf-sub-interfaces">
+            <interface>gpon0/3_onu004_venet1_1</interface>
+          </subif-lower-layer>
+          <inline-frame-processing xmlns="urn:bbf:yang:bbf-sub-interfaces">
+            <ingress-rule>
+              <rule>
+                <name>rule_1</name>
+                <flexible-match>
+                  <match-criteria xmlns="urn:bbf:yang:bbf-sub-interface-tagging">
+                    <tag>
+                      <index>0</index>
+                      <dot1q-tag>
+                        <tag-type xmlns:bbf-dot1qt="urn:bbf:yang:bbf-dot1q-types">bbf-dot1qt:c-vlan</tag-type>
+                        <dei>any</dei>
+                        <vlan-id>200</vlan-id>
+                        <pbit>any</pbit>
+                      </dot1q-tag>
+                    </tag>
+                  </match-criteria>
+                </flexible-match>
+                <priority>100</priority>
+              </rule>
+            </ingress-rule>
+          </inline-frame-processing>
+          <l2-dhcpv4-relay xmlns="urn:bbf:yang:bbf-l2-dhcpv4-relay">
+            <enable>true</enable>
+            <profile-ref>DHCP_V4_PROFILE</profile-ref>
+            <trusted-port>false</trusted-port>
+          </l2-dhcpv4-relay>
+          <dhcpv6-ldra xmlns="urn:bbf:yang:bbf-ldra">
+            <enable>true</enable>
+            <profile-ref>DHCP_V6_PROFILE</profile-ref>
+            <trusted-port>false</trusted-port>
+          </dhcpv6-ldra>
+          <pppoe xmlns="urn:bbf:yang:bbf-pppoe-intermediate-agent">
+            <enable>true</enable>
+            <profile-ref>PPPOE_IA</profile-ref>
+          </pppoe>
+        </interface>
+        <interface>
+          <name>gpon0/3_onu004_o_venet1_1_c2021_any</name>
+          <enabled>true</enabled>
+          <type xmlns:bbfift="urn:bbf:yang:bbf-if-type">bbfift:vlan-sub-interface</type>
+          <subif-lower-layer xmlns="urn:bbf:yang:bbf-sub-interfaces">
+            <interface>gpon0/3_onu004_venet1_1</interface>
+          </subif-lower-layer>
+          <inline-frame-processing xmlns="urn:bbf:yang:bbf-sub-interfaces">
+            <ingress-rule>
+              <rule>
+                <name>rule_1</name>
+                <flexible-match>
+                  <match-criteria xmlns="urn:bbf:yang:bbf-sub-interface-tagging">
+                    <tag>
+                      <index>0</index>
+                      <dot1q-tag>
+                        <tag-type xmlns:bbf-dot1qt="urn:bbf:yang:bbf-dot1q-types">bbf-dot1qt:c-vlan</tag-type>
+                        <dei>any</dei>
+                        <vlan-id>2021</vlan-id>
+                        <pbit>any</pbit>
+                      </dot1q-tag>
+                    </tag>
+                  </match-criteria>
+                </flexible-match>
+                <priority>100</priority>
+              </rule>
+            </ingress-rule>
+          </inline-frame-processing>
+          <l2-dhcpv4-relay xmlns="urn:bbf:yang:bbf-l2-dhcpv4-relay">
+            <enable>true</enable>
+            <profile-ref>DHCP_V4_PROFILE</profile-ref>
+            <trusted-port>false</trusted-port>
+          </l2-dhcpv4-relay>
+          <dhcpv6-ldra xmlns="urn:bbf:yang:bbf-ldra">
+            <enable>true</enable>
+            <profile-ref>DHCP_V6_PROFILE</profile-ref>
+            <trusted-port>false</trusted-port>
+          </dhcpv6-ldra>
+          <pppoe xmlns="urn:bbf:yang:bbf-pppoe-intermediate-agent">
+            <enable>true</enable>
+            <profile-ref>PPPOE_IA</profile-ref>
+          </pppoe>
+        </interface>
+        <interface>
+          <name>gpon0/3_onu004_vani1_1</name>
+          <type xmlns:bbf-xponift="urn:bbf:yang:bbf-xpon-if-type">bbf-xponift:v-ani</type>
+          <v-ani xmlns="urn:bbf:yang:bbf-xponvani">
+            <channel-partition>CG_03_gpon.CPart</channel-partition>
+            <preferred-channel-pair>CG_03_gpon.CPart.CPair</preferred-channel-pair>
+            <expected-serial-number>ZNTS0544AA4F</expected-serial-number>
+            <onu-id>4</onu-id>
+            <upstream-fec>true</upstream-fec>
+          </v-ani>
+        </interface>
+        <interface>
+          <name>gpon0/3_onu004_veip_1</name>
+          <enabled>true</enabled>
+          <type xmlns:bbf-xponift="urn:bbf:yang:bbf-xpon-if-type">bbf-xponift:onu-v-vrefpoint</type>
+          <onu-v-vrefpoint xmlns="urn:bbf:yang:bbf-xponani">
+            <related-onu>gpon0/3_onu004_ani1_1</related-onu>
+          </onu-v-vrefpoint>
+        </interface>
+        <interface>
+          <name>gpon0/3_onu004_veip_1_c0200_any</name>
+          <enabled>true</enabled>
+          <type xmlns:bbfift="urn:bbf:yang:bbf-if-type">bbfift:vlan-sub-interface</type>
+          <subif-lower-layer xmlns="urn:bbf:yang:bbf-sub-interfaces">
+            <interface>gpon0/3_onu004_veip_1</interface>
+          </subif-lower-layer>
+          <inline-frame-processing xmlns="urn:bbf:yang:bbf-sub-interfaces">
+            <ingress-rule>
+              <rule>
+                <name>rule_1</name>
+                <flexible-match>
+                  <match-criteria xmlns="urn:bbf:yang:bbf-sub-interface-tagging">
+                    <tag>
+                      <index>0</index>
+                      <dot1q-tag>
+                        <tag-type xmlns:bbf-dot1qt="urn:bbf:yang:bbf-dot1q-types">bbf-dot1qt:c-vlan</tag-type>
+                        <dei>any</dei>
+                        <vlan-id>200</vlan-id>
+                        <pbit>any</pbit>
+                      </dot1q-tag>
+                    </tag>
+                  </match-criteria>
+                </flexible-match>
+                <priority>100</priority>
+              </rule>
+            </ingress-rule>
+          </inline-frame-processing>
+        </interface>
+        <interface>
+          <name>gpon0/3_onu004_veip_1_c2021_any</name>
+          <enabled>true</enabled>
+          <type xmlns:bbfift="urn:bbf:yang:bbf-if-type">bbfift:vlan-sub-interface</type>
+          <subif-lower-layer xmlns="urn:bbf:yang:bbf-sub-interfaces">
+            <interface>gpon0/3_onu004_veip_1</interface>
+          </subif-lower-layer>
+          <inline-frame-processing xmlns="urn:bbf:yang:bbf-sub-interfaces">
+            <ingress-rule>
+              <rule>
+                <name>rule_1</name>
+                <flexible-match>
+                  <match-criteria xmlns="urn:bbf:yang:bbf-sub-interface-tagging">
+                    <tag>
+                      <index>0</index>
+                      <dot1q-tag>
+                        <tag-type xmlns:bbf-dot1qt="urn:bbf:yang:bbf-dot1q-types">bbf-dot1qt:c-vlan</tag-type>
+                        <dei>any</dei>
+                        <vlan-id>2021</vlan-id>
+                        <pbit>any</pbit>
+                      </dot1q-tag>
+                    </tag>
+                  </match-criteria>
+                </flexible-match>
+                <priority>100</priority>
+              </rule>
+            </ingress-rule>
+          </inline-frame-processing>
+        </interface>
+        <interface>
+          <name>gpon0/3_onu004_venet1_1</name>
+          <type xmlns:bbf-xponift="urn:bbf:yang:bbf-xpon-if-type">bbf-xponift:olt-v-enet</type>
+          <olt-v-enet xmlns="urn:bbf:yang:bbf-xponvani">
+            <lower-layer-interface>gpon0/3_onu004_vani1_1</lower-layer-interface>
+          </olt-v-enet>
+        </interface>
+        <interface>
+          <name>gpon0/3_onu005_ani1_1</name>
+          <enabled>true</enabled>
+          <type xmlns:bbf-xponift="urn:bbf:yang:bbf-xpon-if-type">bbf-xponift:ani</type>
+          <hardware-component xmlns="urn:bbf:yang:bbf-hardware">
+            <port-layer-if>gpon0/3_onu005_aniport1_1</port-layer-if>
+          </hardware-component>
+          <ani xmlns="urn:bbf:yang:bbf-xponani">
+            <management-gemport-aes-indicator>false</management-gemport-aes-indicator>
+            <onu-id>5</onu-id>
+            <upstream-fec>true</upstream-fec>
+          </ani>
+        </interface>
+        <interface>
+          <name>gpon0/3_onu005_o_venet1_1_c0200_any</name>
+          <enabled>true</enabled>
+          <type xmlns:bbfift="urn:bbf:yang:bbf-if-type">bbfift:vlan-sub-interface</type>
+          <subif-lower-layer xmlns="urn:bbf:yang:bbf-sub-interfaces">
+            <interface>gpon0/3_onu005_venet1_1</interface>
+          </subif-lower-layer>
+          <inline-frame-processing xmlns="urn:bbf:yang:bbf-sub-interfaces">
+            <ingress-rule>
+              <rule>
+                <name>rule_1</name>
+                <flexible-match>
+                  <match-criteria xmlns="urn:bbf:yang:bbf-sub-interface-tagging">
+                    <tag>
+                      <index>0</index>
+                      <dot1q-tag>
+                        <tag-type xmlns:bbf-dot1qt="urn:bbf:yang:bbf-dot1q-types">bbf-dot1qt:c-vlan</tag-type>
+                        <dei>any</dei>
+                        <vlan-id>200</vlan-id>
+                        <pbit>any</pbit>
+                      </dot1q-tag>
+                    </tag>
+                  </match-criteria>
+                </flexible-match>
+                <priority>100</priority>
+              </rule>
+            </ingress-rule>
+          </inline-frame-processing>
+          <l2-dhcpv4-relay xmlns="urn:bbf:yang:bbf-l2-dhcpv4-relay">
+            <enable>true</enable>
+            <profile-ref>DHCP_V4_PROFILE</profile-ref>
+            <trusted-port>false</trusted-port>
+          </l2-dhcpv4-relay>
+          <dhcpv6-ldra xmlns="urn:bbf:yang:bbf-ldra">
+            <enable>true</enable>
+            <profile-ref>DHCP_V6_PROFILE</profile-ref>
+            <trusted-port>false</trusted-port>
+          </dhcpv6-ldra>
+          <pppoe xmlns="urn:bbf:yang:bbf-pppoe-intermediate-agent">
+            <enable>true</enable>
+            <profile-ref>PPPOE_IA</profile-ref>
+          </pppoe>
+        </interface>
+        <interface>
+          <name>gpon0/3_onu005_o_venet1_1_c2021_any</name>
+          <enabled>true</enabled>
+          <type xmlns:bbfift="urn:bbf:yang:bbf-if-type">bbfift:vlan-sub-interface</type>
+          <subif-lower-layer xmlns="urn:bbf:yang:bbf-sub-interfaces">
+            <interface>gpon0/3_onu005_venet1_1</interface>
+          </subif-lower-layer>
+          <inline-frame-processing xmlns="urn:bbf:yang:bbf-sub-interfaces">
+            <ingress-rule>
+              <rule>
+                <name>rule_1</name>
+                <flexible-match>
+                  <match-criteria xmlns="urn:bbf:yang:bbf-sub-interface-tagging">
+                    <tag>
+                      <index>0</index>
+                      <dot1q-tag>
+                        <tag-type xmlns:bbf-dot1qt="urn:bbf:yang:bbf-dot1q-types">bbf-dot1qt:c-vlan</tag-type>
+                        <dei>any</dei>
+                        <vlan-id>2021</vlan-id>
+                        <pbit>any</pbit>
+                      </dot1q-tag>
+                    </tag>
+                  </match-criteria>
+                </flexible-match>
+                <priority>100</priority>
+              </rule>
+            </ingress-rule>
+          </inline-frame-processing>
+          <l2-dhcpv4-relay xmlns="urn:bbf:yang:bbf-l2-dhcpv4-relay">
+            <enable>true</enable>
+            <profile-ref>DHCP_V4_PROFILE</profile-ref>
+            <trusted-port>false</trusted-port>
+          </l2-dhcpv4-relay>
+          <dhcpv6-ldra xmlns="urn:bbf:yang:bbf-ldra">
+            <enable>true</enable>
+            <profile-ref>DHCP_V6_PROFILE</profile-ref>
+            <trusted-port>false</trusted-port>
+          </dhcpv6-ldra>
+          <pppoe xmlns="urn:bbf:yang:bbf-pppoe-intermediate-agent">
+            <enable>true</enable>
+            <profile-ref>PPPOE_IA</profile-ref>
+          </pppoe>
+        </interface>
+        <interface>
+          <name>gpon0/3_onu005_vani1_1</name>
+          <type xmlns:bbf-xponift="urn:bbf:yang:bbf-xpon-if-type">bbf-xponift:v-ani</type>
+          <v-ani xmlns="urn:bbf:yang:bbf-xponvani">
+            <channel-partition>CG_03_gpon.CPart</channel-partition>
+            <preferred-channel-pair>CG_03_gpon.CPart.CPair</preferred-channel-pair>
+            <expected-serial-number>ZNTS0544AC2F</expected-serial-number>
+            <onu-id>5</onu-id>
+            <upstream-fec>true</upstream-fec>
+          </v-ani>
+        </interface>
+        <interface>
+          <name>gpon0/3_onu005_veip_1</name>
+          <enabled>true</enabled>
+          <type xmlns:bbf-xponift="urn:bbf:yang:bbf-xpon-if-type">bbf-xponift:onu-v-vrefpoint</type>
+          <onu-v-vrefpoint xmlns="urn:bbf:yang:bbf-xponani">
+            <related-onu>gpon0/3_onu005_ani1_1</related-onu>
+          </onu-v-vrefpoint>
+        </interface>
+        <interface>
+          <name>gpon0/3_onu005_veip_1_c0200_any</name>
+          <enabled>true</enabled>
+          <type xmlns:bbfift="urn:bbf:yang:bbf-if-type">bbfift:vlan-sub-interface</type>
+          <subif-lower-layer xmlns="urn:bbf:yang:bbf-sub-interfaces">
+            <interface>gpon0/3_onu005_veip_1</interface>
+          </subif-lower-layer>
+          <inline-frame-processing xmlns="urn:bbf:yang:bbf-sub-interfaces">
+            <ingress-rule>
+              <rule>
+                <name>rule_1</name>
+                <flexible-match>
+                  <match-criteria xmlns="urn:bbf:yang:bbf-sub-interface-tagging">
+                    <tag>
+                      <index>0</index>
+                      <dot1q-tag>
+                        <tag-type xmlns:bbf-dot1qt="urn:bbf:yang:bbf-dot1q-types">bbf-dot1qt:c-vlan</tag-type>
+                        <dei>any</dei>
+                        <vlan-id>200</vlan-id>
+                        <pbit>any</pbit>
+                      </dot1q-tag>
+                    </tag>
+                  </match-criteria>
+                </flexible-match>
+                <priority>100</priority>
+              </rule>
+            </ingress-rule>
+          </inline-frame-processing>
+        </interface>
+        <interface>
+          <name>gpon0/3_onu005_veip_1_c2021_any</name>
+          <enabled>true</enabled>
+          <type xmlns:bbfift="urn:bbf:yang:bbf-if-type">bbfift:vlan-sub-interface</type>
+          <subif-lower-layer xmlns="urn:bbf:yang:bbf-sub-interfaces">
+            <interface>gpon0/3_onu005_veip_1</interface>
+          </subif-lower-layer>
+          <inline-frame-processing xmlns="urn:bbf:yang:bbf-sub-interfaces">
+            <ingress-rule>
+              <rule>
+                <name>rule_1</name>
+                <flexible-match>
+                  <match-criteria xmlns="urn:bbf:yang:bbf-sub-interface-tagging">
+                    <tag>
+                      <index>0</index>
+                      <dot1q-tag>
+                        <tag-type xmlns:bbf-dot1qt="urn:bbf:yang:bbf-dot1q-types">bbf-dot1qt:c-vlan</tag-type>
+                        <dei>any</dei>
+                        <vlan-id>2021</vlan-id>
+                        <pbit>any</pbit>
+                      </dot1q-tag>
+                    </tag>
+                  </match-criteria>
+                </flexible-match>
+                <priority>100</priority>
+              </rule>
+            </ingress-rule>
+          </inline-frame-processing>
+        </interface>
+        <interface>
+          <name>gpon0/3_onu005_venet1_1</name>
+          <type xmlns:bbf-xponift="urn:bbf:yang:bbf-xpon-if-type">bbf-xponift:olt-v-enet</type>
+          <olt-v-enet xmlns="urn:bbf:yang:bbf-xponvani">
+            <lower-layer-interface>gpon0/3_onu005_vani1_1</lower-layer-interface>
+          </olt-v-enet>
+        </interface>
+        <interface>
+          <name>gpon0/3_onu006_ani1_1</name>
+          <enabled>true</enabled>
+          <type xmlns:bbf-xponift="urn:bbf:yang:bbf-xpon-if-type">bbf-xponift:ani</type>
+          <hardware-component xmlns="urn:bbf:yang:bbf-hardware">
+            <port-layer-if>gpon0/3_onu006_aniport1_1</port-layer-if>
+          </hardware-component>
+          <ani xmlns="urn:bbf:yang:bbf-xponani">
+            <management-gemport-aes-indicator>false</management-gemport-aes-indicator>
+            <onu-id>6</onu-id>
+            <upstream-fec>true</upstream-fec>
+          </ani>
+        </interface>
+        <interface>
+          <name>gpon0/3_onu006_o_venet1_1_c0200_any</name>
+          <enabled>true</enabled>
+          <type xmlns:bbfift="urn:bbf:yang:bbf-if-type">bbfift:vlan-sub-interface</type>
+          <subif-lower-layer xmlns="urn:bbf:yang:bbf-sub-interfaces">
+            <interface>gpon0/3_onu006_venet1_1</interface>
+          </subif-lower-layer>
+          <inline-frame-processing xmlns="urn:bbf:yang:bbf-sub-interfaces">
+            <ingress-rule>
+              <rule>
+                <name>rule_1</name>
+                <flexible-match>
+                  <match-criteria xmlns="urn:bbf:yang:bbf-sub-interface-tagging">
+                    <tag>
+                      <index>0</index>
+                      <dot1q-tag>
+                        <tag-type xmlns:bbf-dot1qt="urn:bbf:yang:bbf-dot1q-types">bbf-dot1qt:c-vlan</tag-type>
+                        <dei>any</dei>
+                        <vlan-id>200</vlan-id>
+                        <pbit>any</pbit>
+                      </dot1q-tag>
+                    </tag>
+                  </match-criteria>
+                </flexible-match>
+                <priority>100</priority>
+              </rule>
+            </ingress-rule>
+          </inline-frame-processing>
+          <l2-dhcpv4-relay xmlns="urn:bbf:yang:bbf-l2-dhcpv4-relay">
+            <enable>true</enable>
+            <profile-ref>DHCP_V4_PROFILE</profile-ref>
+            <trusted-port>false</trusted-port>
+          </l2-dhcpv4-relay>
+          <dhcpv6-ldra xmlns="urn:bbf:yang:bbf-ldra">
+            <enable>true</enable>
+            <profile-ref>DHCP_V6_PROFILE</profile-ref>
+            <trusted-port>false</trusted-port>
+          </dhcpv6-ldra>
+          <pppoe xmlns="urn:bbf:yang:bbf-pppoe-intermediate-agent">
+            <enable>true</enable>
+            <profile-ref>PPPOE_IA</profile-ref>
+          </pppoe>
+        </interface>
+        <interface>
+          <name>gpon0/3_onu006_o_venet1_1_c2021_any</name>
+          <enabled>true</enabled>
+          <type xmlns:bbfift="urn:bbf:yang:bbf-if-type">bbfift:vlan-sub-interface</type>
+          <subif-lower-layer xmlns="urn:bbf:yang:bbf-sub-interfaces">
+            <interface>gpon0/3_onu006_venet1_1</interface>
+          </subif-lower-layer>
+          <inline-frame-processing xmlns="urn:bbf:yang:bbf-sub-interfaces">
+            <ingress-rule>
+              <rule>
+                <name>rule_1</name>
+                <flexible-match>
+                  <match-criteria xmlns="urn:bbf:yang:bbf-sub-interface-tagging">
+                    <tag>
+                      <index>0</index>
+                      <dot1q-tag>
+                        <tag-type xmlns:bbf-dot1qt="urn:bbf:yang:bbf-dot1q-types">bbf-dot1qt:c-vlan</tag-type>
+                        <dei>any</dei>
+                        <vlan-id>2021</vlan-id>
+                        <pbit>any</pbit>
+                      </dot1q-tag>
+                    </tag>
+                  </match-criteria>
+                </flexible-match>
+                <priority>100</priority>
+              </rule>
+            </ingress-rule>
+          </inline-frame-processing>
+          <l2-dhcpv4-relay xmlns="urn:bbf:yang:bbf-l2-dhcpv4-relay">
+            <enable>true</enable>
+            <profile-ref>DHCP_V4_PROFILE</profile-ref>
+            <trusted-port>false</trusted-port>
+          </l2-dhcpv4-relay>
+          <dhcpv6-ldra xmlns="urn:bbf:yang:bbf-ldra">
+            <enable>true</enable>
+            <profile-ref>DHCP_V6_PROFILE</profile-ref>
+            <trusted-port>false</trusted-port>
+          </dhcpv6-ldra>
+          <pppoe xmlns="urn:bbf:yang:bbf-pppoe-intermediate-agent">
+            <enable>true</enable>
+            <profile-ref>PPPOE_IA</profile-ref>
+          </pppoe>
+        </interface>
+        <interface>
+          <name>gpon0/3_onu006_vani1_1</name>
+          <type xmlns:bbf-xponift="urn:bbf:yang:bbf-xpon-if-type">bbf-xponift:v-ani</type>
+          <v-ani xmlns="urn:bbf:yang:bbf-xponvani">
+            <channel-partition>CG_03_gpon.CPart</channel-partition>
+            <preferred-channel-pair>CG_03_gpon.CPart.CPair</preferred-channel-pair>
+            <expected-serial-number>ZNTS0544AC85</expected-serial-number>
+            <onu-id>6</onu-id>
+            <upstream-fec>true</upstream-fec>
+          </v-ani>
+        </interface>
+        <interface>
+          <name>gpon0/3_onu006_veip_1</name>
+          <enabled>true</enabled>
+          <type xmlns:bbf-xponift="urn:bbf:yang:bbf-xpon-if-type">bbf-xponift:onu-v-vrefpoint</type>
+          <onu-v-vrefpoint xmlns="urn:bbf:yang:bbf-xponani">
+            <related-onu>gpon0/3_onu006_ani1_1</related-onu>
+          </onu-v-vrefpoint>
+        </interface>
+        <interface>
+          <name>gpon0/3_onu006_veip_1_c0200_any</name>
+          <enabled>true</enabled>
+          <type xmlns:bbfift="urn:bbf:yang:bbf-if-type">bbfift:vlan-sub-interface</type>
+          <subif-lower-layer xmlns="urn:bbf:yang:bbf-sub-interfaces">
+            <interface>gpon0/3_onu006_veip_1</interface>
+          </subif-lower-layer>
+          <inline-frame-processing xmlns="urn:bbf:yang:bbf-sub-interfaces">
+            <ingress-rule>
+              <rule>
+                <name>rule_1</name>
+                <flexible-match>
+                  <match-criteria xmlns="urn:bbf:yang:bbf-sub-interface-tagging">
+                    <tag>
+                      <index>0</index>
+                      <dot1q-tag>
+                        <tag-type xmlns:bbf-dot1qt="urn:bbf:yang:bbf-dot1q-types">bbf-dot1qt:c-vlan</tag-type>
+                        <dei>any</dei>
+                        <vlan-id>200</vlan-id>
+                        <pbit>any</pbit>
+                      </dot1q-tag>
+                    </tag>
+                  </match-criteria>
+                </flexible-match>
+                <priority>100</priority>
+              </rule>
+            </ingress-rule>
+          </inline-frame-processing>
+        </interface>
+        <interface>
+          <name>gpon0/3_onu006_veip_1_c2021_any</name>
+          <enabled>true</enabled>
+          <type xmlns:bbfift="urn:bbf:yang:bbf-if-type">bbfift:vlan-sub-interface</type>
+          <subif-lower-layer xmlns="urn:bbf:yang:bbf-sub-interfaces">
+            <interface>gpon0/3_onu006_veip_1</interface>
+          </subif-lower-layer>
+          <inline-frame-processing xmlns="urn:bbf:yang:bbf-sub-interfaces">
+            <ingress-rule>
+              <rule>
+                <name>rule_1</name>
+                <flexible-match>
+                  <match-criteria xmlns="urn:bbf:yang:bbf-sub-interface-tagging">
+                    <tag>
+                      <index>0</index>
+                      <dot1q-tag>
+                        <tag-type xmlns:bbf-dot1qt="urn:bbf:yang:bbf-dot1q-types">bbf-dot1qt:c-vlan</tag-type>
+                        <dei>any</dei>
+                        <vlan-id>2021</vlan-id>
+                        <pbit>any</pbit>
+                      </dot1q-tag>
+                    </tag>
+                  </match-criteria>
+                </flexible-match>
+                <priority>100</priority>
+              </rule>
+            </ingress-rule>
+          </inline-frame-processing>
+        </interface>
+        <interface>
+          <name>gpon0/3_onu006_venet1_1</name>
+          <type xmlns:bbf-xponift="urn:bbf:yang:bbf-xpon-if-type">bbf-xponift:olt-v-enet</type>
+          <olt-v-enet xmlns="urn:bbf:yang:bbf-xponvani">
+            <lower-layer-interface>gpon0/3_onu006_vani1_1</lower-layer-interface>
+          </olt-v-enet>
+        </interface>
+        <interface>
+          <name>gpon0/3_onu007_ani1_1</name>
+          <enabled>true</enabled>
+          <type xmlns:bbf-xponift="urn:bbf:yang:bbf-xpon-if-type">bbf-xponift:ani</type>
+          <hardware-component xmlns="urn:bbf:yang:bbf-hardware">
+            <port-layer-if>gpon0/3_onu007_aniport1_1</port-layer-if>
+          </hardware-component>
+          <ani xmlns="urn:bbf:yang:bbf-xponani">
+            <management-gemport-aes-indicator>false</management-gemport-aes-indicator>
+            <onu-id>7</onu-id>
+            <upstream-fec>true</upstream-fec>
+          </ani>
+        </interface>
+        <interface>
+          <name>gpon0/3_onu007_o_venet1_1_c0135_any</name>
+          <enabled>true</enabled>
+          <type xmlns:bbfift="urn:bbf:yang:bbf-if-type">bbfift:vlan-sub-interface</type>
+          <subif-lower-layer xmlns="urn:bbf:yang:bbf-sub-interfaces">
+            <interface>gpon0/3_onu007_venet1_1</interface>
+          </subif-lower-layer>
+          <inline-frame-processing xmlns="urn:bbf:yang:bbf-sub-interfaces">
+            <ingress-rule>
+              <rule>
+                <name>rule_1</name>
+                <flexible-match>
+                  <match-criteria xmlns="urn:bbf:yang:bbf-sub-interface-tagging">
+                    <tag>
+                      <index>0</index>
+                      <dot1q-tag>
+                        <tag-type xmlns:bbf-dot1qt="urn:bbf:yang:bbf-dot1q-types">bbf-dot1qt:c-vlan</tag-type>
+                        <dei>any</dei>
+                        <vlan-id>135</vlan-id>
+                        <pbit>any</pbit>
+                      </dot1q-tag>
+                    </tag>
+                  </match-criteria>
+                </flexible-match>
+                <priority>100</priority>
+              </rule>
+            </ingress-rule>
+          </inline-frame-processing>
+          <l2-dhcpv4-relay xmlns="urn:bbf:yang:bbf-l2-dhcpv4-relay">
+            <enable>true</enable>
+            <profile-ref>DHCP_V4_PROFILE</profile-ref>
+            <trusted-port>false</trusted-port>
+          </l2-dhcpv4-relay>
+          <dhcpv6-ldra xmlns="urn:bbf:yang:bbf-ldra">
+            <enable>true</enable>
+            <profile-ref>DHCP_V6_PROFILE</profile-ref>
+            <trusted-port>false</trusted-port>
+          </dhcpv6-ldra>
+          <pppoe xmlns="urn:bbf:yang:bbf-pppoe-intermediate-agent">
+            <enable>true</enable>
+            <profile-ref>PPPOE_IA</profile-ref>
+          </pppoe>
+        </interface>
+        <interface>
+          <name>gpon0/3_onu007_o_venet1_1_c0200_any</name>
+          <enabled>true</enabled>
+          <type xmlns:bbfift="urn:bbf:yang:bbf-if-type">bbfift:vlan-sub-interface</type>
+          <subif-lower-layer xmlns="urn:bbf:yang:bbf-sub-interfaces">
+            <interface>gpon0/3_onu007_venet1_1</interface>
+          </subif-lower-layer>
+          <inline-frame-processing xmlns="urn:bbf:yang:bbf-sub-interfaces">
+            <ingress-rule>
+              <rule>
+                <name>rule_1</name>
+                <flexible-match>
+                  <match-criteria xmlns="urn:bbf:yang:bbf-sub-interface-tagging">
+                    <tag>
+                      <index>0</index>
+                      <dot1q-tag>
+                        <tag-type xmlns:bbf-dot1qt="urn:bbf:yang:bbf-dot1q-types">bbf-dot1qt:c-vlan</tag-type>
+                        <dei>any</dei>
+                        <vlan-id>200</vlan-id>
+                        <pbit>any</pbit>
+                      </dot1q-tag>
+                    </tag>
+                  </match-criteria>
+                </flexible-match>
+                <priority>100</priority>
+              </rule>
+            </ingress-rule>
+          </inline-frame-processing>
+          <l2-dhcpv4-relay xmlns="urn:bbf:yang:bbf-l2-dhcpv4-relay">
+            <enable>true</enable>
+            <profile-ref>DHCP_V4_PROFILE</profile-ref>
+            <trusted-port>false</trusted-port>
+          </l2-dhcpv4-relay>
+          <dhcpv6-ldra xmlns="urn:bbf:yang:bbf-ldra">
+            <enable>true</enable>
+            <profile-ref>DHCP_V6_PROFILE</profile-ref>
+            <trusted-port>false</trusted-port>
+          </dhcpv6-ldra>
+          <pppoe xmlns="urn:bbf:yang:bbf-pppoe-intermediate-agent">
+            <enable>true</enable>
+            <profile-ref>PPPOE_IA</profile-ref>
+          </pppoe>
+        </interface>
+        <interface>
+          <name>gpon0/3_onu007_vani1_1</name>
+          <type xmlns:bbf-xponift="urn:bbf:yang:bbf-xpon-if-type">bbf-xponift:v-ani</type>
+          <v-ani xmlns="urn:bbf:yang:bbf-xponvani">
+            <channel-partition>CG_03_gpon.CPart</channel-partition>
+            <preferred-channel-pair>CG_03_gpon.CPart.CPair</preferred-channel-pair>
+            <expected-serial-number>ZNTS0509DE87</expected-serial-number>
+            <onu-id>7</onu-id>
+            <upstream-fec>true</upstream-fec>
+          </v-ani>
+        </interface>
+        <interface>
+          <name>gpon0/3_onu007_veip_1</name>
+          <enabled>true</enabled>
+          <type xmlns:bbf-xponift="urn:bbf:yang:bbf-xpon-if-type">bbf-xponift:onu-v-vrefpoint</type>
+          <onu-v-vrefpoint xmlns="urn:bbf:yang:bbf-xponani">
+            <related-onu>gpon0/3_onu007_ani1_1</related-onu>
+          </onu-v-vrefpoint>
+        </interface>
+        <interface>
+          <name>gpon0/3_onu007_veip_1_c0135_any</name>
+          <enabled>true</enabled>
+          <type xmlns:bbfift="urn:bbf:yang:bbf-if-type">bbfift:vlan-sub-interface</type>
+          <subif-lower-layer xmlns="urn:bbf:yang:bbf-sub-interfaces">
+            <interface>gpon0/3_onu007_veip_1</interface>
+          </subif-lower-layer>
+          <inline-frame-processing xmlns="urn:bbf:yang:bbf-sub-interfaces">
+            <ingress-rule>
+              <rule>
+                <name>rule_1</name>
+                <flexible-match>
+                  <match-criteria xmlns="urn:bbf:yang:bbf-sub-interface-tagging">
+                    <tag>
+                      <index>0</index>
+                      <dot1q-tag>
+                        <tag-type xmlns:bbf-dot1qt="urn:bbf:yang:bbf-dot1q-types">bbf-dot1qt:c-vlan</tag-type>
+                        <dei>any</dei>
+                        <vlan-id>135</vlan-id>
+                        <pbit>any</pbit>
+                      </dot1q-tag>
+                    </tag>
+                  </match-criteria>
+                </flexible-match>
+                <priority>100</priority>
+              </rule>
+            </ingress-rule>
+          </inline-frame-processing>
+        </interface>
+        <interface>
+          <name>gpon0/3_onu007_veip_1_c0200_any</name>
+          <enabled>true</enabled>
+          <type xmlns:bbfift="urn:bbf:yang:bbf-if-type">bbfift:vlan-sub-interface</type>
+          <subif-lower-layer xmlns="urn:bbf:yang:bbf-sub-interfaces">
+            <interface>gpon0/3_onu007_veip_1</interface>
+          </subif-lower-layer>
+          <inline-frame-processing xmlns="urn:bbf:yang:bbf-sub-interfaces">
+            <ingress-rule>
+              <rule>
+                <name>rule_1</name>
+                <flexible-match>
+                  <match-criteria xmlns="urn:bbf:yang:bbf-sub-interface-tagging">
+                    <tag>
+                      <index>0</index>
+                      <dot1q-tag>
+                        <tag-type xmlns:bbf-dot1qt="urn:bbf:yang:bbf-dot1q-types">bbf-dot1qt:c-vlan</tag-type>
+                        <dei>any</dei>
+                        <vlan-id>200</vlan-id>
+                        <pbit>any</pbit>
+                      </dot1q-tag>
+                    </tag>
+                  </match-criteria>
+                </flexible-match>
+                <priority>100</priority>
+              </rule>
+            </ingress-rule>
+          </inline-frame-processing>
+        </interface>
+        <interface>
+          <name>gpon0/3_onu007_venet1_1</name>
+          <type xmlns:bbf-xponift="urn:bbf:yang:bbf-xpon-if-type">bbf-xponift:olt-v-enet</type>
+          <olt-v-enet xmlns="urn:bbf:yang:bbf-xponvani">
+            <lower-layer-interface>gpon0/3_onu007_vani1_1</lower-layer-interface>
+          </olt-v-enet>
+        </interface>
+        <interface>
+          <name>gpon0/3_onu008_ani1_1</name>
+          <enabled>true</enabled>
+          <type xmlns:bbf-xponift="urn:bbf:yang:bbf-xpon-if-type">bbf-xponift:ani</type>
+          <hardware-component xmlns="urn:bbf:yang:bbf-hardware">
+            <port-layer-if>gpon0/3_onu008_aniport1_1</port-layer-if>
+          </hardware-component>
+          <ani xmlns="urn:bbf:yang:bbf-xponani">
+            <management-gemport-aes-indicator>false</management-gemport-aes-indicator>
+            <onu-id>8</onu-id>
+            <upstream-fec>true</upstream-fec>
+          </ani>
+        </interface>
+        <interface>
+          <name>gpon0/3_onu008_o_venet1_1_c0135_any</name>
+          <enabled>true</enabled>
+          <type xmlns:bbfift="urn:bbf:yang:bbf-if-type">bbfift:vlan-sub-interface</type>
+          <subif-lower-layer xmlns="urn:bbf:yang:bbf-sub-interfaces">
+            <interface>gpon0/3_onu008_venet1_1</interface>
+          </subif-lower-layer>
+          <inline-frame-processing xmlns="urn:bbf:yang:bbf-sub-interfaces">
+            <ingress-rule>
+              <rule>
+                <name>rule_1</name>
+                <flexible-match>
+                  <match-criteria xmlns="urn:bbf:yang:bbf-sub-interface-tagging">
+                    <tag>
+                      <index>0</index>
+                      <dot1q-tag>
+                        <tag-type xmlns:bbf-dot1qt="urn:bbf:yang:bbf-dot1q-types">bbf-dot1qt:c-vlan</tag-type>
+                        <dei>any</dei>
+                        <vlan-id>135</vlan-id>
+                        <pbit>any</pbit>
+                      </dot1q-tag>
+                    </tag>
+                  </match-criteria>
+                </flexible-match>
+                <priority>100</priority>
+              </rule>
+            </ingress-rule>
+          </inline-frame-processing>
+          <l2-dhcpv4-relay xmlns="urn:bbf:yang:bbf-l2-dhcpv4-relay">
+            <enable>true</enable>
+            <profile-ref>DHCP_V4_PROFILE</profile-ref>
+            <trusted-port>false</trusted-port>
+          </l2-dhcpv4-relay>
+          <dhcpv6-ldra xmlns="urn:bbf:yang:bbf-ldra">
+            <enable>true</enable>
+            <profile-ref>DHCP_V6_PROFILE</profile-ref>
+            <trusted-port>false</trusted-port>
+          </dhcpv6-ldra>
+          <pppoe xmlns="urn:bbf:yang:bbf-pppoe-intermediate-agent">
+            <enable>true</enable>
+            <profile-ref>PPPOE_IA</profile-ref>
+          </pppoe>
+        </interface>
+        <interface>
+          <name>gpon0/3_onu008_o_venet1_1_c0200_any</name>
+          <enabled>true</enabled>
+          <type xmlns:bbfift="urn:bbf:yang:bbf-if-type">bbfift:vlan-sub-interface</type>
+          <subif-lower-layer xmlns="urn:bbf:yang:bbf-sub-interfaces">
+            <interface>gpon0/3_onu008_venet1_1</interface>
+          </subif-lower-layer>
+          <inline-frame-processing xmlns="urn:bbf:yang:bbf-sub-interfaces">
+            <ingress-rule>
+              <rule>
+                <name>rule_1</name>
+                <flexible-match>
+                  <match-criteria xmlns="urn:bbf:yang:bbf-sub-interface-tagging">
+                    <tag>
+                      <index>0</index>
+                      <dot1q-tag>
+                        <tag-type xmlns:bbf-dot1qt="urn:bbf:yang:bbf-dot1q-types">bbf-dot1qt:c-vlan</tag-type>
+                        <dei>any</dei>
+                        <vlan-id>200</vlan-id>
+                        <pbit>any</pbit>
+                      </dot1q-tag>
+                    </tag>
+                  </match-criteria>
+                </flexible-match>
+                <priority>100</priority>
+              </rule>
+            </ingress-rule>
+          </inline-frame-processing>
+          <l2-dhcpv4-relay xmlns="urn:bbf:yang:bbf-l2-dhcpv4-relay">
+            <enable>true</enable>
+            <profile-ref>DHCP_V4_PROFILE</profile-ref>
+            <trusted-port>false</trusted-port>
+          </l2-dhcpv4-relay>
+          <dhcpv6-ldra xmlns="urn:bbf:yang:bbf-ldra">
+            <enable>true</enable>
+            <profile-ref>DHCP_V6_PROFILE</profile-ref>
+            <trusted-port>false</trusted-port>
+          </dhcpv6-ldra>
+          <pppoe xmlns="urn:bbf:yang:bbf-pppoe-intermediate-agent">
+            <enable>true</enable>
+            <profile-ref>PPPOE_IA</profile-ref>
+          </pppoe>
+        </interface>
+        <interface>
+          <name>gpon0/3_onu008_vani1_1</name>
+          <type xmlns:bbf-xponift="urn:bbf:yang:bbf-xpon-if-type">bbf-xponift:v-ani</type>
+          <v-ani xmlns="urn:bbf:yang:bbf-xponvani">
+            <channel-partition>CG_03_gpon.CPart</channel-partition>
+            <preferred-channel-pair>CG_03_gpon.CPart.CPair</preferred-channel-pair>
+            <expected-serial-number>ZNTS050F80E9</expected-serial-number>
+            <onu-id>8</onu-id>
+            <upstream-fec>true</upstream-fec>
+          </v-ani>
+        </interface>
+        <interface>
+          <name>gpon0/3_onu008_veip_1</name>
+          <enabled>true</enabled>
+          <type xmlns:bbf-xponift="urn:bbf:yang:bbf-xpon-if-type">bbf-xponift:onu-v-vrefpoint</type>
+          <onu-v-vrefpoint xmlns="urn:bbf:yang:bbf-xponani">
+            <related-onu>gpon0/3_onu008_ani1_1</related-onu>
+          </onu-v-vrefpoint>
+        </interface>
+        <interface>
+          <name>gpon0/3_onu008_veip_1_c0135_any</name>
+          <enabled>true</enabled>
+          <type xmlns:bbfift="urn:bbf:yang:bbf-if-type">bbfift:vlan-sub-interface</type>
+          <subif-lower-layer xmlns="urn:bbf:yang:bbf-sub-interfaces">
+            <interface>gpon0/3_onu008_veip_1</interface>
+          </subif-lower-layer>
+          <inline-frame-processing xmlns="urn:bbf:yang:bbf-sub-interfaces">
+            <ingress-rule>
+              <rule>
+                <name>rule_1</name>
+                <flexible-match>
+                  <match-criteria xmlns="urn:bbf:yang:bbf-sub-interface-tagging">
+                    <tag>
+                      <index>0</index>
+                      <dot1q-tag>
+                        <tag-type xmlns:bbf-dot1qt="urn:bbf:yang:bbf-dot1q-types">bbf-dot1qt:c-vlan</tag-type>
+                        <dei>any</dei>
+                        <vlan-id>135</vlan-id>
+                        <pbit>any</pbit>
+                      </dot1q-tag>
+                    </tag>
+                  </match-criteria>
+                </flexible-match>
+                <priority>100</priority>
+              </rule>
+            </ingress-rule>
+          </inline-frame-processing>
+        </interface>
+        <interface>
+          <name>gpon0/3_onu008_veip_1_c0200_any</name>
+          <enabled>true</enabled>
+          <type xmlns:bbfift="urn:bbf:yang:bbf-if-type">bbfift:vlan-sub-interface</type>
+          <subif-lower-layer xmlns="urn:bbf:yang:bbf-sub-interfaces">
+            <interface>gpon0/3_onu008_veip_1</interface>
+          </subif-lower-layer>
+          <inline-frame-processing xmlns="urn:bbf:yang:bbf-sub-interfaces">
+            <ingress-rule>
+              <rule>
+                <name>rule_1</name>
+                <flexible-match>
+                  <match-criteria xmlns="urn:bbf:yang:bbf-sub-interface-tagging">
+                    <tag>
+                      <index>0</index>
+                      <dot1q-tag>
+                        <tag-type xmlns:bbf-dot1qt="urn:bbf:yang:bbf-dot1q-types">bbf-dot1qt:c-vlan</tag-type>
+                        <dei>any</dei>
+                        <vlan-id>200</vlan-id>
+                        <pbit>any</pbit>
+                      </dot1q-tag>
+                    </tag>
+                  </match-criteria>
+                </flexible-match>
+                <priority>100</priority>
+              </rule>
+            </ingress-rule>
+          </inline-frame-processing>
+        </interface>
+        <interface>
+          <name>gpon0/3_onu008_venet1_1</name>
+          <type xmlns:bbf-xponift="urn:bbf:yang:bbf-xpon-if-type">bbf-xponift:olt-v-enet</type>
+          <olt-v-enet xmlns="urn:bbf:yang:bbf-xponvani">
+            <lower-layer-interface>gpon0/3_onu008_vani1_1</lower-layer-interface>
+          </olt-v-enet>
+        </interface>
+        <interface>
+          <name>gpon0/3_onu009_ani1_1</name>
+          <enabled>true</enabled>
+          <type xmlns:bbf-xponift="urn:bbf:yang:bbf-xpon-if-type">bbf-xponift:ani</type>
+          <hardware-component xmlns="urn:bbf:yang:bbf-hardware">
+            <port-layer-if>gpon0/3_onu009_aniport1_1</port-layer-if>
+          </hardware-component>
+          <ani xmlns="urn:bbf:yang:bbf-xponani">
+            <management-gemport-aes-indicator>false</management-gemport-aes-indicator>
+            <onu-id>9</onu-id>
+            <upstream-fec>true</upstream-fec>
+          </ani>
+        </interface>
+        <interface>
+          <name>gpon0/3_onu009_o_venet1_1_c0135_any</name>
+          <enabled>true</enabled>
+          <type xmlns:bbfift="urn:bbf:yang:bbf-if-type">bbfift:vlan-sub-interface</type>
+          <subif-lower-layer xmlns="urn:bbf:yang:bbf-sub-interfaces">
+            <interface>gpon0/3_onu009_venet1_1</interface>
+          </subif-lower-layer>
+          <inline-frame-processing xmlns="urn:bbf:yang:bbf-sub-interfaces">
+            <ingress-rule>
+              <rule>
+                <name>rule_1</name>
+                <flexible-match>
+                  <match-criteria xmlns="urn:bbf:yang:bbf-sub-interface-tagging">
+                    <tag>
+                      <index>0</index>
+                      <dot1q-tag>
+                        <tag-type xmlns:bbf-dot1qt="urn:bbf:yang:bbf-dot1q-types">bbf-dot1qt:c-vlan</tag-type>
+                        <dei>any</dei>
+                        <vlan-id>135</vlan-id>
+                        <pbit>any</pbit>
+                      </dot1q-tag>
+                    </tag>
+                  </match-criteria>
+                </flexible-match>
+                <priority>100</priority>
+              </rule>
+            </ingress-rule>
+          </inline-frame-processing>
+          <l2-dhcpv4-relay xmlns="urn:bbf:yang:bbf-l2-dhcpv4-relay">
+            <enable>true</enable>
+            <profile-ref>DHCP_V4_PROFILE</profile-ref>
+            <trusted-port>false</trusted-port>
+          </l2-dhcpv4-relay>
+          <dhcpv6-ldra xmlns="urn:bbf:yang:bbf-ldra">
+            <enable>true</enable>
+            <profile-ref>DHCP_V6_PROFILE</profile-ref>
+            <trusted-port>false</trusted-port>
+          </dhcpv6-ldra>
+          <pppoe xmlns="urn:bbf:yang:bbf-pppoe-intermediate-agent">
+            <enable>true</enable>
+            <profile-ref>PPPOE_IA</profile-ref>
+          </pppoe>
+        </interface>
+        <interface>
+          <name>gpon0/3_onu009_o_venet1_1_c0200_any</name>
+          <enabled>true</enabled>
+          <type xmlns:bbfift="urn:bbf:yang:bbf-if-type">bbfift:vlan-sub-interface</type>
+          <subif-lower-layer xmlns="urn:bbf:yang:bbf-sub-interfaces">
+            <interface>gpon0/3_onu009_venet1_1</interface>
+          </subif-lower-layer>
+          <inline-frame-processing xmlns="urn:bbf:yang:bbf-sub-interfaces">
+            <ingress-rule>
+              <rule>
+                <name>rule_1</name>
+                <flexible-match>
+                  <match-criteria xmlns="urn:bbf:yang:bbf-sub-interface-tagging">
+                    <tag>
+                      <index>0</index>
+                      <dot1q-tag>
+                        <tag-type xmlns:bbf-dot1qt="urn:bbf:yang:bbf-dot1q-types">bbf-dot1qt:c-vlan</tag-type>
+                        <dei>any</dei>
+                        <vlan-id>200</vlan-id>
+                        <pbit>any</pbit>
+                      </dot1q-tag>
+                    </tag>
+                  </match-criteria>
+                </flexible-match>
+                <priority>100</priority>
+              </rule>
+            </ingress-rule>
+          </inline-frame-processing>
+          <l2-dhcpv4-relay xmlns="urn:bbf:yang:bbf-l2-dhcpv4-relay">
+            <enable>true</enable>
+            <profile-ref>DHCP_V4_PROFILE</profile-ref>
+            <trusted-port>false</trusted-port>
+          </l2-dhcpv4-relay>
+          <dhcpv6-ldra xmlns="urn:bbf:yang:bbf-ldra">
+            <enable>true</enable>
+            <profile-ref>DHCP_V6_PROFILE</profile-ref>
+            <trusted-port>false</trusted-port>
+          </dhcpv6-ldra>
+          <pppoe xmlns="urn:bbf:yang:bbf-pppoe-intermediate-agent">
+            <enable>true</enable>
+            <profile-ref>PPPOE_IA</profile-ref>
+          </pppoe>
+        </interface>
+        <interface>
+          <name>gpon0/3_onu009_vani1_1</name>
+          <type xmlns:bbf-xponift="urn:bbf:yang:bbf-xpon-if-type">bbf-xponift:v-ani</type>
+          <v-ani xmlns="urn:bbf:yang:bbf-xponvani">
+            <channel-partition>CG_03_gpon.CPart</channel-partition>
+            <preferred-channel-pair>CG_03_gpon.CPart.CPair</preferred-channel-pair>
+            <expected-serial-number>ZNTS05440475</expected-serial-number>
+            <onu-id>9</onu-id>
+            <upstream-fec>true</upstream-fec>
+          </v-ani>
+        </interface>
+        <interface>
+          <name>gpon0/3_onu009_veip_1</name>
+          <enabled>true</enabled>
+          <type xmlns:bbf-xponift="urn:bbf:yang:bbf-xpon-if-type">bbf-xponift:onu-v-vrefpoint</type>
+          <onu-v-vrefpoint xmlns="urn:bbf:yang:bbf-xponani">
+            <related-onu>gpon0/3_onu009_ani1_1</related-onu>
+          </onu-v-vrefpoint>
+        </interface>
+        <interface>
+          <name>gpon0/3_onu009_veip_1_c0135_any</name>
+          <enabled>true</enabled>
+          <type xmlns:bbfift="urn:bbf:yang:bbf-if-type">bbfift:vlan-sub-interface</type>
+          <subif-lower-layer xmlns="urn:bbf:yang:bbf-sub-interfaces">
+            <interface>gpon0/3_onu009_veip_1</interface>
+          </subif-lower-layer>
+          <inline-frame-processing xmlns="urn:bbf:yang:bbf-sub-interfaces">
+            <ingress-rule>
+              <rule>
+                <name>rule_1</name>
+                <flexible-match>
+                  <match-criteria xmlns="urn:bbf:yang:bbf-sub-interface-tagging">
+                    <tag>
+                      <index>0</index>
+                      <dot1q-tag>
+                        <tag-type xmlns:bbf-dot1qt="urn:bbf:yang:bbf-dot1q-types">bbf-dot1qt:c-vlan</tag-type>
+                        <dei>any</dei>
+                        <vlan-id>135</vlan-id>
+                        <pbit>any</pbit>
+                      </dot1q-tag>
+                    </tag>
+                  </match-criteria>
+                </flexible-match>
+                <priority>100</priority>
+              </rule>
+            </ingress-rule>
+          </inline-frame-processing>
+        </interface>
+        <interface>
+          <name>gpon0/3_onu009_veip_1_c0200_any</name>
+          <enabled>true</enabled>
+          <type xmlns:bbfift="urn:bbf:yang:bbf-if-type">bbfift:vlan-sub-interface</type>
+          <subif-lower-layer xmlns="urn:bbf:yang:bbf-sub-interfaces">
+            <interface>gpon0/3_onu009_veip_1</interface>
+          </subif-lower-layer>
+          <inline-frame-processing xmlns="urn:bbf:yang:bbf-sub-interfaces">
+            <ingress-rule>
+              <rule>
+                <name>rule_1</name>
+                <flexible-match>
+                  <match-criteria xmlns="urn:bbf:yang:bbf-sub-interface-tagging">
+                    <tag>
+                      <index>0</index>
+                      <dot1q-tag>
+                        <tag-type xmlns:bbf-dot1qt="urn:bbf:yang:bbf-dot1q-types">bbf-dot1qt:c-vlan</tag-type>
+                        <dei>any</dei>
+                        <vlan-id>200</vlan-id>
+                        <pbit>any</pbit>
+                      </dot1q-tag>
+                    </tag>
+                  </match-criteria>
+                </flexible-match>
+                <priority>100</priority>
+              </rule>
+            </ingress-rule>
+          </inline-frame-processing>
+        </interface>
+        <interface>
+          <name>gpon0/3_onu009_venet1_1</name>
+          <type xmlns:bbf-xponift="urn:bbf:yang:bbf-xpon-if-type">bbf-xponift:olt-v-enet</type>
+          <olt-v-enet xmlns="urn:bbf:yang:bbf-xponvani">
+            <lower-layer-interface>gpon0/3_onu009_vani1_1</lower-layer-interface>
+          </olt-v-enet>
+        </interface>
+        <interface>
+          <name>gpon0/3_onu010_ani1_1</name>
+          <enabled>true</enabled>
+          <type xmlns:bbf-xponift="urn:bbf:yang:bbf-xpon-if-type">bbf-xponift:ani</type>
+          <hardware-component xmlns="urn:bbf:yang:bbf-hardware">
+            <port-layer-if>gpon0/3_onu010_aniport1_1</port-layer-if>
+          </hardware-component>
+          <ani xmlns="urn:bbf:yang:bbf-xponani">
+            <management-gemport-aes-indicator>false</management-gemport-aes-indicator>
+            <onu-id>10</onu-id>
+            <upstream-fec>true</upstream-fec>
+          </ani>
+        </interface>
+        <interface>
+          <name>gpon0/3_onu010_o_venet1_1_c0135_any</name>
+          <enabled>true</enabled>
+          <type xmlns:bbfift="urn:bbf:yang:bbf-if-type">bbfift:vlan-sub-interface</type>
+          <subif-lower-layer xmlns="urn:bbf:yang:bbf-sub-interfaces">
+            <interface>gpon0/3_onu010_venet1_1</interface>
+          </subif-lower-layer>
+          <inline-frame-processing xmlns="urn:bbf:yang:bbf-sub-interfaces">
+            <ingress-rule>
+              <rule>
+                <name>rule_1</name>
+                <flexible-match>
+                  <match-criteria xmlns="urn:bbf:yang:bbf-sub-interface-tagging">
+                    <tag>
+                      <index>0</index>
+                      <dot1q-tag>
+                        <tag-type xmlns:bbf-dot1qt="urn:bbf:yang:bbf-dot1q-types">bbf-dot1qt:c-vlan</tag-type>
+                        <dei>any</dei>
+                        <vlan-id>135</vlan-id>
+                        <pbit>any</pbit>
+                      </dot1q-tag>
+                    </tag>
+                  </match-criteria>
+                </flexible-match>
+                <priority>100</priority>
+              </rule>
+            </ingress-rule>
+          </inline-frame-processing>
+          <l2-dhcpv4-relay xmlns="urn:bbf:yang:bbf-l2-dhcpv4-relay">
+            <enable>true</enable>
+            <profile-ref>DHCP_V4_PROFILE</profile-ref>
+            <trusted-port>false</trusted-port>
+          </l2-dhcpv4-relay>
+          <dhcpv6-ldra xmlns="urn:bbf:yang:bbf-ldra">
+            <enable>true</enable>
+            <profile-ref>DHCP_V6_PROFILE</profile-ref>
+            <trusted-port>false</trusted-port>
+          </dhcpv6-ldra>
+          <pppoe xmlns="urn:bbf:yang:bbf-pppoe-intermediate-agent">
+            <enable>true</enable>
+            <profile-ref>PPPOE_IA</profile-ref>
+          </pppoe>
+        </interface>
+        <interface>
+          <name>gpon0/3_onu010_o_venet1_1_c0200_any</name>
+          <enabled>true</enabled>
+          <type xmlns:bbfift="urn:bbf:yang:bbf-if-type">bbfift:vlan-sub-interface</type>
+          <subif-lower-layer xmlns="urn:bbf:yang:bbf-sub-interfaces">
+            <interface>gpon0/3_onu010_venet1_1</interface>
+          </subif-lower-layer>
+          <inline-frame-processing xmlns="urn:bbf:yang:bbf-sub-interfaces">
+            <ingress-rule>
+              <rule>
+                <name>rule_1</name>
+                <flexible-match>
+                  <match-criteria xmlns="urn:bbf:yang:bbf-sub-interface-tagging">
+                    <tag>
+                      <index>0</index>
+                      <dot1q-tag>
+                        <tag-type xmlns:bbf-dot1qt="urn:bbf:yang:bbf-dot1q-types">bbf-dot1qt:c-vlan</tag-type>
+                        <dei>any</dei>
+                        <vlan-id>200</vlan-id>
+                        <pbit>any</pbit>
+                      </dot1q-tag>
+                    </tag>
+                  </match-criteria>
+                </flexible-match>
+                <priority>100</priority>
+              </rule>
+            </ingress-rule>
+          </inline-frame-processing>
+          <l2-dhcpv4-relay xmlns="urn:bbf:yang:bbf-l2-dhcpv4-relay">
+            <enable>true</enable>
+            <profile-ref>DHCP_V4_PROFILE</profile-ref>
+            <trusted-port>false</trusted-port>
+          </l2-dhcpv4-relay>
+          <dhcpv6-ldra xmlns="urn:bbf:yang:bbf-ldra">
+            <enable>true</enable>
+            <profile-ref>DHCP_V6_PROFILE</profile-ref>
+            <trusted-port>false</trusted-port>
+          </dhcpv6-ldra>
+          <pppoe xmlns="urn:bbf:yang:bbf-pppoe-intermediate-agent">
+            <enable>true</enable>
+            <profile-ref>PPPOE_IA</profile-ref>
+          </pppoe>
+        </interface>
+        <interface>
+          <name>gpon0/3_onu010_vani1_1</name>
+          <type xmlns:bbf-xponift="urn:bbf:yang:bbf-xpon-if-type">bbf-xponift:v-ani</type>
+          <v-ani xmlns="urn:bbf:yang:bbf-xponvani">
+            <channel-partition>CG_03_gpon.CPart</channel-partition>
+            <preferred-channel-pair>CG_03_gpon.CPart.CPair</preferred-channel-pair>
+            <expected-serial-number>ZNTS0543FECD</expected-serial-number>
+            <onu-id>10</onu-id>
+            <upstream-fec>true</upstream-fec>
+          </v-ani>
+        </interface>
+        <interface>
+          <name>gpon0/3_onu010_veip_1</name>
+          <enabled>true</enabled>
+          <type xmlns:bbf-xponift="urn:bbf:yang:bbf-xpon-if-type">bbf-xponift:onu-v-vrefpoint</type>
+          <onu-v-vrefpoint xmlns="urn:bbf:yang:bbf-xponani">
+            <related-onu>gpon0/3_onu010_ani1_1</related-onu>
+          </onu-v-vrefpoint>
+        </interface>
+        <interface>
+          <name>gpon0/3_onu010_veip_1_c0135_any</name>
+          <enabled>true</enabled>
+          <type xmlns:bbfift="urn:bbf:yang:bbf-if-type">bbfift:vlan-sub-interface</type>
+          <subif-lower-layer xmlns="urn:bbf:yang:bbf-sub-interfaces">
+            <interface>gpon0/3_onu010_veip_1</interface>
+          </subif-lower-layer>
+          <inline-frame-processing xmlns="urn:bbf:yang:bbf-sub-interfaces">
+            <ingress-rule>
+              <rule>
+                <name>rule_1</name>
+                <flexible-match>
+                  <match-criteria xmlns="urn:bbf:yang:bbf-sub-interface-tagging">
+                    <tag>
+                      <index>0</index>
+                      <dot1q-tag>
+                        <tag-type xmlns:bbf-dot1qt="urn:bbf:yang:bbf-dot1q-types">bbf-dot1qt:c-vlan</tag-type>
+                        <dei>any</dei>
+                        <vlan-id>135</vlan-id>
+                        <pbit>any</pbit>
+                      </dot1q-tag>
+                    </tag>
+                  </match-criteria>
+                </flexible-match>
+                <priority>100</priority>
+              </rule>
+            </ingress-rule>
+          </inline-frame-processing>
+        </interface>
+        <interface>
+          <name>gpon0/3_onu010_veip_1_c0200_any</name>
+          <enabled>true</enabled>
+          <type xmlns:bbfift="urn:bbf:yang:bbf-if-type">bbfift:vlan-sub-interface</type>
+          <subif-lower-layer xmlns="urn:bbf:yang:bbf-sub-interfaces">
+            <interface>gpon0/3_onu010_veip_1</interface>
+          </subif-lower-layer>
+          <inline-frame-processing xmlns="urn:bbf:yang:bbf-sub-interfaces">
+            <ingress-rule>
+              <rule>
+                <name>rule_1</name>
+                <flexible-match>
+                  <match-criteria xmlns="urn:bbf:yang:bbf-sub-interface-tagging">
+                    <tag>
+                      <index>0</index>
+                      <dot1q-tag>
+                        <tag-type xmlns:bbf-dot1qt="urn:bbf:yang:bbf-dot1q-types">bbf-dot1qt:c-vlan</tag-type>
+                        <dei>any</dei>
+                        <vlan-id>200</vlan-id>
+                        <pbit>any</pbit>
+                      </dot1q-tag>
+                    </tag>
+                  </match-criteria>
+                </flexible-match>
+                <priority>100</priority>
+              </rule>
+            </ingress-rule>
+          </inline-frame-processing>
+        </interface>
+        <interface>
+          <name>gpon0/3_onu010_venet1_1</name>
+          <type xmlns:bbf-xponift="urn:bbf:yang:bbf-xpon-if-type">bbf-xponift:olt-v-enet</type>
+          <olt-v-enet xmlns="urn:bbf:yang:bbf-xponvani">
+            <lower-layer-interface>gpon0/3_onu010_vani1_1</lower-layer-interface>
+          </olt-v-enet>
+        </interface>
+      </interfaces>
+      <forwarding xmlns="urn:bbf:yang:bbf-l2-forwarding">
+        <forwarders>
+          <forwarder>
+            <name>fwd.vlan135.cli.attach</name>
+            <mac-learning>
+              <forwarding-database>fwd.db.vlan135.cli.attach</forwarding-database>
+            </mac-learning>
+            <ports>
+              <port>
+                <name>fwd.uplink_po1.135</name>
+                <sub-interface>uplink_po1.135</sub-interface>
+              </port>
+              <port>
+                <name>fwd_gpon0/3_onu007_o_venet1_1_c0135_any</name>
+                <sub-interface>gpon0/3_onu007_o_venet1_1_c0135_any</sub-interface>
+              </port>
+              <port>
+                <name>fwd_gpon0/3_onu008_o_venet1_1_c0135_any</name>
+                <sub-interface>gpon0/3_onu008_o_venet1_1_c0135_any</sub-interface>
+              </port>
+              <port>
+                <name>fwd_gpon0/3_onu009_o_venet1_1_c0135_any</name>
+                <sub-interface>gpon0/3_onu009_o_venet1_1_c0135_any</sub-interface>
+              </port>
+              <port>
+                <name>fwd_gpon0/3_onu010_o_venet1_1_c0135_any</name>
+                <sub-interface>gpon0/3_onu010_o_venet1_1_c0135_any</sub-interface>
+              </port>
+            </ports>
+          </forwarder>
+          <forwarder>
+            <name>fwd.vlan200.cli.attach</name>
+            <mac-learning>
+              <forwarding-database>fwd.db.vlan200.cli.attach</forwarding-database>
+            </mac-learning>
+            <ports>
+              <port>
+                <name>fwd.uplink_po1.200</name>
+                <sub-interface>uplink_po1.200</sub-interface>
+              </port>
+              <port>
+                <name>fwd_gpon0/3_onu001_o_venet1_1_c0200_any</name>
+                <sub-interface>gpon0/3_onu001_o_venet1_1_c0200_any</sub-interface>
+              </port>
+              <port>
+                <name>fwd_gpon0/3_onu002_o_venet1_1_c0200_any</name>
+                <sub-interface>gpon0/3_onu002_o_venet1_1_c0200_any</sub-interface>
+              </port>
+              <port>
+                <name>fwd_gpon0/3_onu003_o_venet1_1_c0200_any</name>
+                <sub-interface>gpon0/3_onu003_o_venet1_1_c0200_any</sub-interface>
+              </port>
+              <port>
+                <name>fwd_gpon0/3_onu004_o_venet1_1_c0200_any</name>
+                <sub-interface>gpon0/3_onu004_o_venet1_1_c0200_any</sub-interface>
+              </port>
+              <port>
+                <name>fwd_gpon0/3_onu005_o_venet1_1_c0200_any</name>
+                <sub-interface>gpon0/3_onu005_o_venet1_1_c0200_any</sub-interface>
+              </port>
+              <port>
+                <name>fwd_gpon0/3_onu006_o_venet1_1_c0200_any</name>
+                <sub-interface>gpon0/3_onu006_o_venet1_1_c0200_any</sub-interface>
+              </port>
+              <port>
+                <name>fwd_gpon0/3_onu007_o_venet1_1_c0200_any</name>
+                <sub-interface>gpon0/3_onu007_o_venet1_1_c0200_any</sub-interface>
+              </port>
+              <port>
+                <name>fwd_gpon0/3_onu008_o_venet1_1_c0200_any</name>
+                <sub-interface>gpon0/3_onu008_o_venet1_1_c0200_any</sub-interface>
+              </port>
+              <port>
+                <name>fwd_gpon0/3_onu009_o_venet1_1_c0200_any</name>
+                <sub-interface>gpon0/3_onu009_o_venet1_1_c0200_any</sub-interface>
+              </port>
+              <port>
+                <name>fwd_gpon0/3_onu010_o_venet1_1_c0200_any</name>
+                <sub-interface>gpon0/3_onu010_o_venet1_1_c0200_any</sub-interface>
+              </port>
+            </ports>
+          </forwarder>
+          <forwarder>
+            <name>fwd.vlan2021.cli.attach</name>
+            <mac-learning>
+              <forwarding-database>fwd.db.vlan2021.cli.attach</forwarding-database>
+            </mac-learning>
+            <ports>
+              <port>
+                <name>fwd.uplink_po1.2021</name>
+                <sub-interface>uplink_po1.2021</sub-interface>
+              </port>
+              <port>
+                <name>fwd_gpon0/3_onu001_o_venet1_1_c2021_any</name>
+                <sub-interface>gpon0/3_onu001_o_venet1_1_c2021_any</sub-interface>
+              </port>
+              <port>
+                <name>fwd_gpon0/3_onu002_o_venet1_1_c2021_any</name>
+                <sub-interface>gpon0/3_onu002_o_venet1_1_c2021_any</sub-interface>
+              </port>
+              <port>
+                <name>fwd_gpon0/3_onu003_o_venet1_1_c2021_any</name>
+                <sub-interface>gpon0/3_onu003_o_venet1_1_c2021_any</sub-interface>
+              </port>
+              <port>
+                <name>fwd_gpon0/3_onu004_o_venet1_1_c2021_any</name>
+                <sub-interface>gpon0/3_onu004_o_venet1_1_c2021_any</sub-interface>
+              </port>
+              <port>
+                <name>fwd_gpon0/3_onu005_o_venet1_1_c2021_any</name>
+                <sub-interface>gpon0/3_onu005_o_venet1_1_c2021_any</sub-interface>
+              </port>
+              <port>
+                <name>fwd_gpon0/3_onu006_o_venet1_1_c2021_any</name>
+                <sub-interface>gpon0/3_onu006_o_venet1_1_c2021_any</sub-interface>
+              </port>
+            </ports>
+          </forwarder>
+        </forwarders>
+        <forwarding-databases>
+          <forwarding-database>
+            <name>fwd.db.vlan135.cli.attach</name>
+          </forwarding-database>
+          <forwarding-database>
+            <name>fwd.db.vlan200.cli.attach</name>
+          </forwarding-database>
+          <forwarding-database>
+            <name>fwd.db.vlan2021.cli.attach</name>
+          </forwarding-database>
+        </forwarding-databases>
+      </forwarding>
+      <policies xmlns="urn:bbf:yang:bbf-qos-policies">
+        <policy>
+          <name>BCAST</name>
+          <classifiers>
+            <name>ARP</name>
+          </classifiers>
+          <classifiers>
+            <name>DHCP</name>
+          </classifiers>
+          <classifiers>
+            <name>PPPOE</name>
+          </classifiers>
+          <classifiers>
+            <name>BCAST</name>
+          </classifiers>
+        </policy>
+      </policies>
+      <qos-policy-profiles xmlns="urn:bbf:yang:bbf-qos-policies">
+        <policy-profile>
+          <name>BCAST</name>
+          <policy-list>
+            <name>BCAST</name>
+          </policy-list>
+        </policy-profile>
+      </qos-policy-profiles>
+      <classifiers xmlns="urn:bbf:yang:bbf-qos-classifiers">
+        <classifier-entry>
+          <name>ARP</name>
+          <classifier-action-entry-cfg>
+            <action-type>permit</action-type>
+            <permit/>
+          </classifier-action-entry-cfg>
+          <destination-mac-address xmlns="urn:bbf:yang:bbf-qos-composite-filters">
+            <mac-address-value>ff:ff:ff:ff:ff:ff</mac-address-value>
+          </destination-mac-address>
+          <ethernet-frame-type xmlns="urn:bbf:yang:bbf-qos-composite-filters">2054</ethernet-frame-type>
+        </classifier-entry>
+        <classifier-entry>
+          <name>BCAST</name>
+          <classifier-action-entry-cfg>
+            <action-type xmlns:bbf-qos-plc="urn:bbf:yang:bbf-qos-policing">bbf-qos-plc:discard</action-type>
+            <discard xmlns="urn:bbf:yang:bbf-qos-policing"/>
+          </classifier-action-entry-cfg>
+          <destination-mac-address xmlns="urn:bbf:yang:bbf-qos-composite-filters">
+            <mac-address-value>ff:ff:ff:ff:ff:ff</mac-address-value>
+          </destination-mac-address>
+        </classifier-entry>
+        <classifier-entry>
+          <name>DHCP</name>
+          <classifier-action-entry-cfg>
+            <action-type>permit</action-type>
+            <permit/>
+          </classifier-action-entry-cfg>
+          <transport xmlns="urn:bbf:yang:bbf-qos-composite-filters">
+            <source-port-range>
+              <port>68</port>
+              <operator>eq</operator>
+            </source-port-range>
+            <destination-port-range>
+              <port>67</port>
+              <operator>eq</operator>
+            </destination-port-range>
+          </transport>
+          <destination-mac-address xmlns="urn:bbf:yang:bbf-qos-composite-filters">
+            <mac-address-value>ff:ff:ff:ff:ff:ff</mac-address-value>
+          </destination-mac-address>
+        </classifier-entry>
+        <classifier-entry>
+          <name>PPPOE</name>
+          <classifier-action-entry-cfg>
+            <action-type>permit</action-type>
+            <permit/>
+          </classifier-action-entry-cfg>
+          <destination-mac-address xmlns="urn:bbf:yang:bbf-qos-composite-filters">
+            <mac-address-value>ff:ff:ff:ff:ff:ff</mac-address-value>
+          </destination-mac-address>
+          <ethernet-frame-type xmlns="urn:bbf:yang:bbf-qos-composite-filters">pppoe</ethernet-frame-type>
+        </classifier-entry>
+      </classifiers>
+      <hardware xmlns="urn:ietf:params:xml:ns:yang:ietf-hardware">
+        <component>
+          <name>gpon0/3_cage</name>
+          <class xmlns:bbf-hwt="urn:bbf:yang:bbf-hardware-types">bbf-hwt:cage</class>
+        </component>
+        <component>
+          <name>gpon0/3_onu001</name>
+          <class xmlns:ianahw="urn:ietf:params:xml:ns:yang:iana-hardware">ianahw:chassis</class>
+          <parent-rel-pos>1</parent-rel-pos>
+        </component>
+        <component>
+          <name>gpon0/3_onu001_aniport1_1</name>
+          <class xmlns:bbf-hwt="urn:bbf:yang:bbf-hardware-types">bbf-hwt:transceiver-link</class>
+          <parent>gpon0/3_onu001_sfp1_1</parent>
+        </component>
+        <component>
+          <name>gpon0/3_onu001_cage1_1</name>
+          <class xmlns:bbf-hwt="urn:bbf:yang:bbf-hardware-types">bbf-hwt:cage</class>
+          <parent>gpon0/3_onu001_card1</parent>
+        </component>
+        <component>
+          <name>gpon0/3_onu001_card1</name>
+          <class xmlns:bbf-hwt="urn:bbf:yang:bbf-hardware-types">bbf-hwt:board</class>
+          <parent>gpon0/3_onu001</parent>
+        </component>
+        <component>
+          <name>gpon0/3_onu001_sfp1_1</name>
+          <class xmlns:bbf-hwt="urn:bbf:yang:bbf-hardware-types">bbf-hwt:transceiver</class>
+          <parent>gpon0/3_onu001_cage1_1</parent>
+        </component>
+        <component>
+          <name>gpon0/3_port</name>
+          <class xmlns:bbf-hwt="urn:bbf:yang:bbf-hardware-types">bbf-hwt:transceiver-link</class>
+        </component>
+        <component>
+          <name>gpon0/3_sfp</name>
+          <class xmlns:bbf-hwt="urn:bbf:yang:bbf-hardware-types">bbf-hwt:transceiver</class>
+        </component>
+        <component>
+          <name>gpon0/3_onu002</name>
+          <class xmlns:ianahw="urn:ietf:params:xml:ns:yang:iana-hardware">ianahw:chassis</class>
+          <parent-rel-pos>1</parent-rel-pos>
+        </component>
+        <component>
+          <name>gpon0/3_onu002_aniport1_1</name>
+          <class xmlns:bbf-hwt="urn:bbf:yang:bbf-hardware-types">bbf-hwt:transceiver-link</class>
+          <parent>gpon0/3_onu002_sfp1_1</parent>
+        </component>
+        <component>
+          <name>gpon0/3_onu002_cage1_1</name>
+          <class xmlns:bbf-hwt="urn:bbf:yang:bbf-hardware-types">bbf-hwt:cage</class>
+          <parent>gpon0/3_onu002_card1</parent>
+        </component>
+        <component>
+          <name>gpon0/3_onu002_card1</name>
+          <class xmlns:bbf-hwt="urn:bbf:yang:bbf-hardware-types">bbf-hwt:board</class>
+          <parent>gpon0/3_onu002</parent>
+        </component>
+        <component>
+          <name>gpon0/3_onu002_sfp1_1</name>
+          <class xmlns:bbf-hwt="urn:bbf:yang:bbf-hardware-types">bbf-hwt:transceiver</class>
+          <parent>gpon0/3_onu002_cage1_1</parent>
+        </component>
+        <component>
+          <name>gpon0/3_onu003</name>
+          <class xmlns:ianahw="urn:ietf:params:xml:ns:yang:iana-hardware">ianahw:chassis</class>
+          <parent-rel-pos>1</parent-rel-pos>
+        </component>
+        <component>
+          <name>gpon0/3_onu003_aniport1_1</name>
+          <class xmlns:bbf-hwt="urn:bbf:yang:bbf-hardware-types">bbf-hwt:transceiver-link</class>
+          <parent>gpon0/3_onu003_sfp1_1</parent>
+        </component>
+        <component>
+          <name>gpon0/3_onu003_cage1_1</name>
+          <class xmlns:bbf-hwt="urn:bbf:yang:bbf-hardware-types">bbf-hwt:cage</class>
+          <parent>gpon0/3_onu003_card1</parent>
+        </component>
+        <component>
+          <name>gpon0/3_onu003_card1</name>
+          <class xmlns:bbf-hwt="urn:bbf:yang:bbf-hardware-types">bbf-hwt:board</class>
+          <parent>gpon0/3_onu003</parent>
+        </component>
+        <component>
+          <name>gpon0/3_onu003_sfp1_1</name>
+          <class xmlns:bbf-hwt="urn:bbf:yang:bbf-hardware-types">bbf-hwt:transceiver</class>
+          <parent>gpon0/3_onu003_cage1_1</parent>
+        </component>
+        <component>
+          <name>gpon0/3_onu004</name>
+          <class xmlns:ianahw="urn:ietf:params:xml:ns:yang:iana-hardware">ianahw:chassis</class>
+          <parent-rel-pos>1</parent-rel-pos>
+        </component>
+        <component>
+          <name>gpon0/3_onu004_aniport1_1</name>
+          <class xmlns:bbf-hwt="urn:bbf:yang:bbf-hardware-types">bbf-hwt:transceiver-link</class>
+          <parent>gpon0/3_onu004_sfp1_1</parent>
+        </component>
+        <component>
+          <name>gpon0/3_onu004_cage1_1</name>
+          <class xmlns:bbf-hwt="urn:bbf:yang:bbf-hardware-types">bbf-hwt:cage</class>
+          <parent>gpon0/3_onu004_card1</parent>
+        </component>
+        <component>
+          <name>gpon0/3_onu004_card1</name>
+          <class xmlns:bbf-hwt="urn:bbf:yang:bbf-hardware-types">bbf-hwt:board</class>
+          <parent>gpon0/3_onu004</parent>
+        </component>
+        <component>
+          <name>gpon0/3_onu004_sfp1_1</name>
+          <class xmlns:bbf-hwt="urn:bbf:yang:bbf-hardware-types">bbf-hwt:transceiver</class>
+          <parent>gpon0/3_onu004_cage1_1</parent>
+        </component>
+        <component>
+          <name>gpon0/3_onu005</name>
+          <class xmlns:ianahw="urn:ietf:params:xml:ns:yang:iana-hardware">ianahw:chassis</class>
+          <parent-rel-pos>1</parent-rel-pos>
+        </component>
+        <component>
+          <name>gpon0/3_onu005_aniport1_1</name>
+          <class xmlns:bbf-hwt="urn:bbf:yang:bbf-hardware-types">bbf-hwt:transceiver-link</class>
+          <parent>gpon0/3_onu005_sfp1_1</parent>
+        </component>
+        <component>
+          <name>gpon0/3_onu005_cage1_1</name>
+          <class xmlns:bbf-hwt="urn:bbf:yang:bbf-hardware-types">bbf-hwt:cage</class>
+          <parent>gpon0/3_onu005_card1</parent>
+        </component>
+        <component>
+          <name>gpon0/3_onu005_card1</name>
+          <class xmlns:bbf-hwt="urn:bbf:yang:bbf-hardware-types">bbf-hwt:board</class>
+          <parent>gpon0/3_onu005</parent>
+        </component>
+        <component>
+          <name>gpon0/3_onu005_sfp1_1</name>
+          <class xmlns:bbf-hwt="urn:bbf:yang:bbf-hardware-types">bbf-hwt:transceiver</class>
+          <parent>gpon0/3_onu005_cage1_1</parent>
+        </component>
+        <component>
+          <name>gpon0/3_onu006</name>
+          <class xmlns:ianahw="urn:ietf:params:xml:ns:yang:iana-hardware">ianahw:chassis</class>
+          <parent-rel-pos>1</parent-rel-pos>
+        </component>
+        <component>
+          <name>gpon0/3_onu006_aniport1_1</name>
+          <class xmlns:bbf-hwt="urn:bbf:yang:bbf-hardware-types">bbf-hwt:transceiver-link</class>
+          <parent>gpon0/3_onu006_sfp1_1</parent>
+        </component>
+        <component>
+          <name>gpon0/3_onu006_cage1_1</name>
+          <class xmlns:bbf-hwt="urn:bbf:yang:bbf-hardware-types">bbf-hwt:cage</class>
+          <parent>gpon0/3_onu006_card1</parent>
+        </component>
+        <component>
+          <name>gpon0/3_onu006_card1</name>
+          <class xmlns:bbf-hwt="urn:bbf:yang:bbf-hardware-types">bbf-hwt:board</class>
+          <parent>gpon0/3_onu006</parent>
+        </component>
+        <component>
+          <name>gpon0/3_onu006_sfp1_1</name>
+          <class xmlns:bbf-hwt="urn:bbf:yang:bbf-hardware-types">bbf-hwt:transceiver</class>
+          <parent>gpon0/3_onu006_cage1_1</parent>
+        </component>
+        <component>
+          <name>gpon0/3_onu007</name>
+          <class xmlns:ianahw="urn:ietf:params:xml:ns:yang:iana-hardware">ianahw:chassis</class>
+          <parent-rel-pos>1</parent-rel-pos>
+        </component>
+        <component>
+          <name>gpon0/3_onu007_aniport1_1</name>
+          <class xmlns:bbf-hwt="urn:bbf:yang:bbf-hardware-types">bbf-hwt:transceiver-link</class>
+          <parent>gpon0/3_onu007_sfp1_1</parent>
+        </component>
+        <component>
+          <name>gpon0/3_onu007_cage1_1</name>
+          <class xmlns:bbf-hwt="urn:bbf:yang:bbf-hardware-types">bbf-hwt:cage</class>
+          <parent>gpon0/3_onu007_card1</parent>
+        </component>
+        <component>
+          <name>gpon0/3_onu007_card1</name>
+          <class xmlns:bbf-hwt="urn:bbf:yang:bbf-hardware-types">bbf-hwt:board</class>
+          <parent>gpon0/3_onu007</parent>
+        </component>
+        <component>
+          <name>gpon0/3_onu007_sfp1_1</name>
+          <class xmlns:bbf-hwt="urn:bbf:yang:bbf-hardware-types">bbf-hwt:transceiver</class>
+          <parent>gpon0/3_onu007_cage1_1</parent>
+        </component>
+        <component>
+          <name>gpon0/3_onu008</name>
+          <class xmlns:ianahw="urn:ietf:params:xml:ns:yang:iana-hardware">ianahw:chassis</class>
+          <parent-rel-pos>1</parent-rel-pos>
+        </component>
+        <component>
+          <name>gpon0/3_onu008_aniport1_1</name>
+          <class xmlns:bbf-hwt="urn:bbf:yang:bbf-hardware-types">bbf-hwt:transceiver-link</class>
+          <parent>gpon0/3_onu008_sfp1_1</parent>
+        </component>
+        <component>
+          <name>gpon0/3_onu008_cage1_1</name>
+          <class xmlns:bbf-hwt="urn:bbf:yang:bbf-hardware-types">bbf-hwt:cage</class>
+          <parent>gpon0/3_onu008_card1</parent>
+        </component>
+        <component>
+          <name>gpon0/3_onu008_card1</name>
+          <class xmlns:bbf-hwt="urn:bbf:yang:bbf-hardware-types">bbf-hwt:board</class>
+          <parent>gpon0/3_onu008</parent>
+        </component>
+        <component>
+          <name>gpon0/3_onu008_sfp1_1</name>
+          <class xmlns:bbf-hwt="urn:bbf:yang:bbf-hardware-types">bbf-hwt:transceiver</class>
+          <parent>gpon0/3_onu008_cage1_1</parent>
+        </component>
+        <component>
+          <name>gpon0/3_onu009</name>
+          <class xmlns:ianahw="urn:ietf:params:xml:ns:yang:iana-hardware">ianahw:chassis</class>
+          <parent-rel-pos>1</parent-rel-pos>
+        </component>
+        <component>
+          <name>gpon0/3_onu009_aniport1_1</name>
+          <class xmlns:bbf-hwt="urn:bbf:yang:bbf-hardware-types">bbf-hwt:transceiver-link</class>
+          <parent>gpon0/3_onu009_sfp1_1</parent>
+        </component>
+        <component>
+          <name>gpon0/3_onu009_cage1_1</name>
+          <class xmlns:bbf-hwt="urn:bbf:yang:bbf-hardware-types">bbf-hwt:cage</class>
+          <parent>gpon0/3_onu009_card1</parent>
+        </component>
+        <component>
+          <name>gpon0/3_onu009_card1</name>
+          <class xmlns:bbf-hwt="urn:bbf:yang:bbf-hardware-types">bbf-hwt:board</class>
+          <parent>gpon0/3_onu009</parent>
+        </component>
+        <component>
+          <name>gpon0/3_onu009_sfp1_1</name>
+          <class xmlns:bbf-hwt="urn:bbf:yang:bbf-hardware-types">bbf-hwt:transceiver</class>
+          <parent>gpon0/3_onu009_cage1_1</parent>
+        </component>
+        <component>
+          <name>gpon0/3_onu010</name>
+          <class xmlns:ianahw="urn:ietf:params:xml:ns:yang:iana-hardware">ianahw:chassis</class>
+          <parent-rel-pos>1</parent-rel-pos>
+        </component>
+        <component>
+          <name>gpon0/3_onu010_aniport1_1</name>
+          <class xmlns:bbf-hwt="urn:bbf:yang:bbf-hardware-types">bbf-hwt:transceiver-link</class>
+          <parent>gpon0/3_onu010_sfp1_1</parent>
+        </component>
+        <component>
+          <name>gpon0/3_onu010_cage1_1</name>
+          <class xmlns:bbf-hwt="urn:bbf:yang:bbf-hardware-types">bbf-hwt:cage</class>
+          <parent>gpon0/3_onu010_card1</parent>
+        </component>
+        <component>
+          <name>gpon0/3_onu010_card1</name>
+          <class xmlns:bbf-hwt="urn:bbf:yang:bbf-hardware-types">bbf-hwt:board</class>
+          <parent>gpon0/3_onu010</parent>
+        </component>
+        <component>
+          <name>gpon0/3_onu010_sfp1_1</name>
+          <class xmlns:bbf-hwt="urn:bbf:yang:bbf-hardware-types">bbf-hwt:transceiver</class>
+          <parent>gpon0/3_onu010_cage1_1</parent>
+        </component>
+      </hardware>
+      <link-table xmlns="urn:bbf:yang:bbf-link-table">
+        <link-table>
+          <from-interface>gpon0/3_onu001_ani1_1</from-interface>
+          <to-interface>gpon0/3_onu001_vani1_1</to-interface>
+        </link-table>
+        <link-table>
+          <from-interface>gpon0/3_onu001_veip_1</from-interface>
+          <to-interface>gpon0/3_onu001_venet1_1</to-interface>
+        </link-table>
+        <link-table>
+          <from-interface>gpon0/3_onu002_ani1_1</from-interface>
+          <to-interface>gpon0/3_onu002_vani1_1</to-interface>
+        </link-table>
+        <link-table>
+          <from-interface>gpon0/3_onu002_veip_1</from-interface>
+          <to-interface>gpon0/3_onu002_venet1_1</to-interface>
+        </link-table>
+        <link-table>
+          <from-interface>gpon0/3_onu003_ani1_1</from-interface>
+          <to-interface>gpon0/3_onu003_vani1_1</to-interface>
+        </link-table>
+        <link-table>
+          <from-interface>gpon0/3_onu003_veip_1</from-interface>
+          <to-interface>gpon0/3_onu003_venet1_1</to-interface>
+        </link-table>
+        <link-table>
+          <from-interface>gpon0/3_onu004_ani1_1</from-interface>
+          <to-interface>gpon0/3_onu004_vani1_1</to-interface>
+        </link-table>
+        <link-table>
+          <from-interface>gpon0/3_onu004_veip_1</from-interface>
+          <to-interface>gpon0/3_onu004_venet1_1</to-interface>
+        </link-table>
+        <link-table>
+          <from-interface>gpon0/3_onu005_ani1_1</from-interface>
+          <to-interface>gpon0/3_onu005_vani1_1</to-interface>
+        </link-table>
+        <link-table>
+          <from-interface>gpon0/3_onu005_veip_1</from-interface>
+          <to-interface>gpon0/3_onu005_venet1_1</to-interface>
+        </link-table>
+        <link-table>
+          <from-interface>gpon0/3_onu006_ani1_1</from-interface>
+          <to-interface>gpon0/3_onu006_vani1_1</to-interface>
+        </link-table>
+        <link-table>
+          <from-interface>gpon0/3_onu006_veip_1</from-interface>
+          <to-interface>gpon0/3_onu006_venet1_1</to-interface>
+        </link-table>
+        <link-table>
+          <from-interface>gpon0/3_onu007_ani1_1</from-interface>
+          <to-interface>gpon0/3_onu007_vani1_1</to-interface>
+        </link-table>
+        <link-table>
+          <from-interface>gpon0/3_onu007_veip_1</from-interface>
+          <to-interface>gpon0/3_onu007_venet1_1</to-interface>
+        </link-table>
+        <link-table>
+          <from-interface>gpon0/3_onu008_ani1_1</from-interface>
+          <to-interface>gpon0/3_onu008_vani1_1</to-interface>
+        </link-table>
+        <link-table>
+          <from-interface>gpon0/3_onu008_veip_1</from-interface>
+          <to-interface>gpon0/3_onu008_venet1_1</to-interface>
+        </link-table>
+        <link-table>
+          <from-interface>gpon0/3_onu009_ani1_1</from-interface>
+          <to-interface>gpon0/3_onu009_vani1_1</to-interface>
+        </link-table>
+        <link-table>
+          <from-interface>gpon0/3_onu009_veip_1</from-interface>
+          <to-interface>gpon0/3_onu009_venet1_1</to-interface>
+        </link-table>
+        <link-table>
+          <from-interface>gpon0/3_onu010_ani1_1</from-interface>
+          <to-interface>gpon0/3_onu010_vani1_1</to-interface>
+        </link-table>
+        <link-table>
+          <from-interface>gpon0/3_onu010_veip_1</from-interface>
+          <to-interface>gpon0/3_onu010_venet1_1</to-interface>
+        </link-table>
+      </link-table>
+      <xpongemtcont xmlns="urn:bbf:yang:bbf-xpongemtcont">
+        <gemports>
+          <gemport>
+            <name>gpon0/3_onu001_gem1_1</name>
+            <tcont-ref>gpon0/3_onu001_tcont1_1</tcont-ref>
+            <interface>gpon0/3_onu001_o_venet1_1_c0200_any</interface>
+            <gemport-id>171</gemport-id>
+          </gemport>
+          <gemport>
+            <name>gpon0/3_onu001_gem1_2</name>
+            <tcont-ref>gpon0/3_onu001_tcont1_2</tcont-ref>
+            <interface>gpon0/3_onu001_o_venet1_1_c2021_any</interface>
+            <gemport-id>172</gemport-id>
+          </gemport>
+          <gemport>
+            <name>gpon0/3_onu002_gem1_1</name>
+            <tcont-ref>gpon0/3_onu002_tcont1_1</tcont-ref>
+            <interface>gpon0/3_onu002_o_venet1_1_c0200_any</interface>
+            <gemport-id>173</gemport-id>
+          </gemport>
+          <gemport>
+            <name>gpon0/3_onu002_gem1_2</name>
+            <tcont-ref>gpon0/3_onu002_tcont1_2</tcont-ref>
+            <interface>gpon0/3_onu002_o_venet1_1_c2021_any</interface>
+            <gemport-id>174</gemport-id>
+          </gemport>
+          <gemport>
+            <name>gpon0/3_onu003_gem1_1</name>
+            <tcont-ref>gpon0/3_onu003_tcont1_1</tcont-ref>
+            <interface>gpon0/3_onu003_o_venet1_1_c0200_any</interface>
+            <gemport-id>175</gemport-id>
+          </gemport>
+          <gemport>
+            <name>gpon0/3_onu003_gem1_2</name>
+            <tcont-ref>gpon0/3_onu003_tcont1_2</tcont-ref>
+            <interface>gpon0/3_onu003_o_venet1_1_c2021_any</interface>
+            <gemport-id>176</gemport-id>
+          </gemport>
+          <gemport>
+            <name>gpon0/3_onu004_gem1_1</name>
+            <tcont-ref>gpon0/3_onu004_tcont1_1</tcont-ref>
+            <interface>gpon0/3_onu004_o_venet1_1_c0200_any</interface>
+            <gemport-id>177</gemport-id>
+          </gemport>
+          <gemport>
+            <name>gpon0/3_onu004_gem1_2</name>
+            <tcont-ref>gpon0/3_onu004_tcont1_2</tcont-ref>
+            <interface>gpon0/3_onu004_o_venet1_1_c2021_any</interface>
+            <gemport-id>178</gemport-id>
+          </gemport>
+          <gemport>
+            <name>gpon0/3_onu005_gem1_1</name>
+            <tcont-ref>gpon0/3_onu005_tcont1_1</tcont-ref>
+            <interface>gpon0/3_onu005_o_venet1_1_c0200_any</interface>
+            <gemport-id>179</gemport-id>
+          </gemport>
+          <gemport>
+            <name>gpon0/3_onu005_gem1_2</name>
+            <tcont-ref>gpon0/3_onu005_tcont1_2</tcont-ref>
+            <interface>gpon0/3_onu005_o_venet1_1_c2021_any</interface>
+            <gemport-id>180</gemport-id>
+          </gemport>
+          <gemport>
+            <name>gpon0/3_onu006_gem1_1</name>
+            <tcont-ref>gpon0/3_onu006_tcont1_1</tcont-ref>
+            <interface>gpon0/3_onu006_o_venet1_1_c0200_any</interface>
+            <gemport-id>181</gemport-id>
+          </gemport>
+          <gemport>
+            <name>gpon0/3_onu006_gem1_2</name>
+            <tcont-ref>gpon0/3_onu006_tcont1_2</tcont-ref>
+            <interface>gpon0/3_onu006_o_venet1_1_c2021_any</interface>
+            <gemport-id>182</gemport-id>
+          </gemport>
+          <gemport>
+            <name>gpon0/3_onu007_gem1_1</name>
+            <tcont-ref>gpon0/3_onu007_tcont1_1</tcont-ref>
+            <interface>gpon0/3_onu007_o_venet1_1_c0200_any</interface>
+            <gemport-id>183</gemport-id>
+          </gemport>
+          <gemport>
+            <name>gpon0/3_onu007_gem1_2</name>
+            <tcont-ref>gpon0/3_onu007_tcont1_2</tcont-ref>
+            <interface>gpon0/3_onu007_o_venet1_1_c0135_any</interface>
+            <gemport-id>184</gemport-id>
+          </gemport>
+          <gemport>
+            <name>gpon0/3_onu008_gem1_1</name>
+            <tcont-ref>gpon0/3_onu008_tcont1_1</tcont-ref>
+            <interface>gpon0/3_onu008_o_venet1_1_c0200_any</interface>
+            <gemport-id>185</gemport-id>
+          </gemport>
+          <gemport>
+            <name>gpon0/3_onu008_gem1_2</name>
+            <tcont-ref>gpon0/3_onu008_tcont1_2</tcont-ref>
+            <interface>gpon0/3_onu008_o_venet1_1_c0135_any</interface>
+            <gemport-id>186</gemport-id>
+          </gemport>
+          <gemport>
+            <name>gpon0/3_onu009_gem1_1</name>
+            <tcont-ref>gpon0/3_onu009_tcont1_1</tcont-ref>
+            <interface>gpon0/3_onu009_o_venet1_1_c0200_any</interface>
+            <gemport-id>202</gemport-id>
+          </gemport>
+          <gemport>
+            <name>gpon0/3_onu009_gem1_2</name>
+            <tcont-ref>gpon0/3_onu009_tcont1_2</tcont-ref>
+            <interface>gpon0/3_onu009_o_venet1_1_c0135_any</interface>
+            <gemport-id>203</gemport-id>
+          </gemport>
+          <gemport>
+            <name>gpon0/3_onu010_gem1_1</name>
+            <tcont-ref>gpon0/3_onu010_tcont1_1</tcont-ref>
+            <interface>gpon0/3_onu010_o_venet1_1_c0200_any</interface>
+            <gemport-id>204</gemport-id>
+          </gemport>
+          <gemport>
+            <name>gpon0/3_onu010_gem1_2</name>
+            <tcont-ref>gpon0/3_onu010_tcont1_2</tcont-ref>
+            <interface>gpon0/3_onu010_o_venet1_1_c0135_any</interface>
+            <gemport-id>205</gemport-id>
+          </gemport>
+        </gemports>
+        <tconts>
+          <tcont>
+            <name>gpon0/3_onu001_tcont1_1</name>
+            <interface-reference>gpon0/3_onu001_vani1_1</interface-reference>
+            <traffic-descriptor-profile-ref>1G_Type5</traffic-descriptor-profile-ref>
+            <alloc-id>171</alloc-id>
+          </tcont>
+          <tcont>
+            <name>gpon0/3_onu001_tcont1_2</name>
+            <interface-reference>gpon0/3_onu001_vani1_1</interface-reference>
+            <traffic-descriptor-profile-ref>1G_Type5</traffic-descriptor-profile-ref>
+            <alloc-id>172</alloc-id>
+          </tcont>
+          <tcont>
+            <name>gpon0/3_onu002_tcont1_1</name>
+            <interface-reference>gpon0/3_onu002_vani1_1</interface-reference>
+            <traffic-descriptor-profile-ref>1G_Type5</traffic-descriptor-profile-ref>
+            <alloc-id>173</alloc-id>
+          </tcont>
+          <tcont>
+            <name>gpon0/3_onu002_tcont1_2</name>
+            <interface-reference>gpon0/3_onu002_vani1_1</interface-reference>
+            <traffic-descriptor-profile-ref>1G_Type5</traffic-descriptor-profile-ref>
+            <alloc-id>174</alloc-id>
+          </tcont>
+          <tcont>
+            <name>gpon0/3_onu003_tcont1_1</name>
+            <interface-reference>gpon0/3_onu003_vani1_1</interface-reference>
+            <traffic-descriptor-profile-ref>1G_Type5</traffic-descriptor-profile-ref>
+            <alloc-id>175</alloc-id>
+          </tcont>
+          <tcont>
+            <name>gpon0/3_onu003_tcont1_2</name>
+            <interface-reference>gpon0/3_onu003_vani1_1</interface-reference>
+            <traffic-descriptor-profile-ref>1G_Type5</traffic-descriptor-profile-ref>
+            <alloc-id>176</alloc-id>
+          </tcont>
+          <tcont>
+            <name>gpon0/3_onu004_tcont1_1</name>
+            <interface-reference>gpon0/3_onu004_vani1_1</interface-reference>
+            <traffic-descriptor-profile-ref>1G_Type5</traffic-descriptor-profile-ref>
+            <alloc-id>177</alloc-id>
+          </tcont>
+          <tcont>
+            <name>gpon0/3_onu004_tcont1_2</name>
+            <interface-reference>gpon0/3_onu004_vani1_1</interface-reference>
+            <traffic-descriptor-profile-ref>1G_Type5</traffic-descriptor-profile-ref>
+            <alloc-id>178</alloc-id>
+          </tcont>
+          <tcont>
+            <name>gpon0/3_onu005_tcont1_1</name>
+            <interface-reference>gpon0/3_onu005_vani1_1</interface-reference>
+            <traffic-descriptor-profile-ref>1G_Type5</traffic-descriptor-profile-ref>
+            <alloc-id>179</alloc-id>
+          </tcont>
+          <tcont>
+            <name>gpon0/3_onu005_tcont1_2</name>
+            <interface-reference>gpon0/3_onu005_vani1_1</interface-reference>
+            <traffic-descriptor-profile-ref>1G_Type5</traffic-descriptor-profile-ref>
+            <alloc-id>180</alloc-id>
+          </tcont>
+          <tcont>
+            <name>gpon0/3_onu006_tcont1_1</name>
+            <interface-reference>gpon0/3_onu006_vani1_1</interface-reference>
+            <traffic-descriptor-profile-ref>1G_Type5</traffic-descriptor-profile-ref>
+            <alloc-id>181</alloc-id>
+          </tcont>
+          <tcont>
+            <name>gpon0/3_onu006_tcont1_2</name>
+            <interface-reference>gpon0/3_onu006_vani1_1</interface-reference>
+            <traffic-descriptor-profile-ref>1G_Type5</traffic-descriptor-profile-ref>
+            <alloc-id>182</alloc-id>
+          </tcont>
+          <tcont>
+            <name>gpon0/3_onu007_tcont1_1</name>
+            <interface-reference>gpon0/3_onu007_vani1_1</interface-reference>
+            <traffic-descriptor-profile-ref>1G_Type5</traffic-descriptor-profile-ref>
+            <alloc-id>183</alloc-id>
+          </tcont>
+          <tcont>
+            <name>gpon0/3_onu007_tcont1_2</name>
+            <interface-reference>gpon0/3_onu007_vani1_1</interface-reference>
+            <traffic-descriptor-profile-ref>1G_Type5</traffic-descriptor-profile-ref>
+            <alloc-id>184</alloc-id>
+          </tcont>
+          <tcont>
+            <name>gpon0/3_onu008_tcont1_1</name>
+            <interface-reference>gpon0/3_onu008_vani1_1</interface-reference>
+            <traffic-descriptor-profile-ref>1G_Type5</traffic-descriptor-profile-ref>
+            <alloc-id>185</alloc-id>
+          </tcont>
+          <tcont>
+            <name>gpon0/3_onu008_tcont1_2</name>
+            <interface-reference>gpon0/3_onu008_vani1_1</interface-reference>
+            <traffic-descriptor-profile-ref>1G_Type5</traffic-descriptor-profile-ref>
+            <alloc-id>186</alloc-id>
+          </tcont>
+          <tcont>
+            <name>gpon0/3_onu009_tcont1_1</name>
+            <interface-reference>gpon0/3_onu009_vani1_1</interface-reference>
+            <traffic-descriptor-profile-ref>1G_Type5</traffic-descriptor-profile-ref>
+            <alloc-id>202</alloc-id>
+          </tcont>
+          <tcont>
+            <name>gpon0/3_onu009_tcont1_2</name>
+            <interface-reference>gpon0/3_onu009_vani1_1</interface-reference>
+            <traffic-descriptor-profile-ref>1G_Type5</traffic-descriptor-profile-ref>
+            <alloc-id>203</alloc-id>
+          </tcont>
+          <tcont>
+            <name>gpon0/3_onu010_tcont1_1</name>
+            <interface-reference>gpon0/3_onu010_vani1_1</interface-reference>
+            <traffic-descriptor-profile-ref>1G_Type5</traffic-descriptor-profile-ref>
+            <alloc-id>204</alloc-id>
+          </tcont>
+          <tcont>
+            <name>gpon0/3_onu010_tcont1_2</name>
+            <interface-reference>gpon0/3_onu010_vani1_1</interface-reference>
+            <traffic-descriptor-profile-ref>1G_Type5</traffic-descriptor-profile-ref>
+            <alloc-id>205</alloc-id>
+          </tcont>
+        </tconts>
+        <traffic-descriptor-profiles>
+          <traffic-descriptor-profile>
+            <name>1G_Type5</name>
+            <maximum-bandwidth>102400000</maximum-bandwidth>
+            <fixed-bandwidth>0</fixed-bandwidth>
+            <assured-bandwidth>0</assured-bandwidth>
+          </traffic-descriptor-profile>
+        </traffic-descriptor-profiles>
+      </xpongemtcont>
+      <l2-dhcpv4-relay-profiles xmlns="urn:bbf:yang:bbf-l2-dhcpv4-relay">
+        <l2-dhcpv4-relay-profile>
+          <name>DHCP_V4_PROFILE</name>
+          <option82-format>
+            <default-remote-id-syntax>T:::PON_TEST%S%H%S%C%S%S%</default-remote-id-syntax>
+            <default-circuit-id-syntax>IF%S%V%S%EV%S%P%S%OI%S%OM%S%OSN</default-circuit-id-syntax>
+            <suboptions>circuit-id</suboptions>
+            <suboptions>remote-id</suboptions>
+          </option82-format>
+        </l2-dhcpv4-relay-profile>
+      </l2-dhcpv4-relay-profiles>
+      <dhcpv6-ldra-profiles xmlns="urn:bbf:yang:bbf-ldra">
+        <dhcpv6-ldra-profile>
+          <name>DHCP_V6_PROFILE</name>
+          <options>
+            <option>interface-id</option>
+            <option>remote-id</option>
+            <default-remote-id-syntax>T:::PON_TEST%S%H%S%C%S%S%</default-remote-id-syntax>
+            <default-interface-id-syntax>IF%S%V%S%EV%S%P%S%OI%S%OM%S%OSN</default-interface-id-syntax>
+          </options>
+        </dhcpv6-ldra-profile>
+      </dhcpv6-ldra-profiles>
+      <pppoe-profiles xmlns="urn:bbf:yang:bbf-pppoe-intermediate-agent">
+        <pppoe-profile>
+          <name>PPPOE_IA</name>
+          <pppoe-vendor-specific-tag>
+            <default-remote-id-syntax>T:::PON_TEST%S%H%S%C%S%S%</default-remote-id-syntax>
+            <default-circuit-id-syntax>IF%S%V%S%EV%S%P%S%OI%S%OM%S%OSN</default-circuit-id-syntax>
+            <subtag>circuit-id</subtag>
+            <subtag>remote-id</subtag>
+          </pppoe-vendor-specific-tag>
+        </pppoe-profile>
+      </pppoe-profiles>
+    </config>
+  </edit-config>
+</rpc>

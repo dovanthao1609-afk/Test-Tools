@@ -1,0 +1,310 @@
+enable
+configure terminal force
+configure terminal
+line vty 0 871
+exec-timeout 0
+exit
+line console 0
+exec-timeout 0
+exit
+interface mgmt
+ip address 192.168.100.247/24
+exit
+ip route default 192.168.100.1
+hostname V1_16XC_Hanoi_4
+l2 unknown mcast discard
+onu upgrade download-timeout 6000
+onu upgrade commit-timeout 6000
+service telnet
+vlan database
+ vlan 9 bridge 1 state enable
+ vlan 21-22 bridge 1 state enable
+ vlan 30-31 bridge 1 state enable
+ vlan 35 bridge 1 state enable
+ vlan 40 bridge 1 state enable
+ vlan 50 bridge 1 state enable
+ vlan 70 bridge 1 state enable
+ vlan 200 bridge 1 state enable
+ vlan 263 bridge 1 state enable
+ vlan 900 bridge 1 state enable
+ vlan 1234 bridge 1 state enable
+ vlan 1236-1237 bridge 1 state enable
+ vlan 2211 bridge 1 state enable
+ vlan 2021-2022 bridge 1 state enable
+!
+dba-profile 10G 
+ mode sr 
+ sla fixed 1024 
+ sla maximum 9870208 
+ apply
+!
+dba-profile 1G 
+ mode nsr 
+ sla fixed 1024 
+ sla maximum 1000000 
+ apply
+!
+dba-profile BE 
+ mode sr 
+ sla maximum 1031616 
+ apply
+extended-vlan-tagging-operation test 
+ downstream-mode enable
+ single-tagged-frame 1 
+  filter inner vid 40 cos any tpid any 
+  treat remove single
+  treat inner vid 40 cos 0 tpid 0x8100 
+ single-tagged-frame 2 
+  filter inner vid 200 cos any tpid any 
+  treat remove single
+  treat inner vid 200 cos 0 tpid 0x8100 
+ single-tagged-frame 3 
+  filter inner vid 2021 cos any tpid any 
+  treat remove single
+  treat inner vid 2021 cos 0 tpid 0x8100 
+ single-tagged-frame 4 
+  filter inner vid 2022 cos any tpid any 
+  treat remove single
+  treat inner vid 2022 cos 0 tpid 0x8100 
+  single-tagged-frame 5 
+  filter inner vid 2211 cos any tpid any 
+  treat remove single
+  treat inner vid 2211 cos 0 tpid 0x8100 
+ apply 
+!
+
+traffic-profile VEIP 
+ tcont 1 
+  gemport 1/1 
+  dba-profile 1G
+ tcont 2 
+  gemport 2/1 
+  dba-profile 1G
+ tcont 3 
+  gemport 3/1 
+  dba-profile 1G
+ tcont 4 
+  gemport 4/1 
+  dba-profile 1G
+   tcont 5 
+  gemport 5/1 
+  dba-profile 1G
+ mapper 1 
+  gemport count 1 
+ mapper 2 
+  gemport count 1 
+ mapper 3 
+  gemport count 1 
+ mapper 4 
+  gemport count 1 
+  mapper 5
+  gemport count 1
+ bridge 1 
+  ani mapper 1 
+   vlan-filter vid 40 untagged discard 
+  ani mapper 2 
+   vlan-filter vid 200 untagged discard 
+  ani mapper 3 
+   vlan-filter vid 2021 untagged discard 
+  ani mapper 4 
+   vlan-filter vid 2022 untagged discard 
+  ani mapper 5 
+   vlan-filter vid 2211 untagged discard 
+  uni virtual-eth 1 
+   multicast-profile test
+   extended-vlan-tagging-operation test 
+ apply
+
+!
+onu-profile VEIP
+traffic-profile VEIP
+apply
+onu-profile test
+traffic-profile test
+apply
+interface vlan 70
+ ip address 192.168.70.1/24
+ no shutdown
+ ip dhcp snooping
+ ipv6 dhcp snooping
+!
+interface vlan 40
+ ip address 192.168.40.254/24
+ no shutdown
+ ip dhcp helper-address 192.168.70.2
+ ip dhcp snooping
+ ipv6 dhcp snooping
+!
+interface ethernet 0/20
+ interface-usage network-port
+ speed 10g
+ bridge-group 1 spanning-tree disable
+ switchport mode trunk
+ switchport trunk allowed vlan add 9,21-22,30-31,35,200,1234,1236-1237,2021-2022,2211
+ vlan ingress mapping s-vid 9 swap-s-vid 9
+ vlan ingress mapping s-vid 21 swap-s-vid 21
+ vlan ingress mapping s-vid 22 swap-s-vid 22
+ vlan ingress mapping s-vid 30 swap-s-vid 30
+ vlan ingress mapping s-vid 31 swap-s-vid 31
+ vlan ingress mapping s-vid 35 swap-s-vid 35
+ vlan ingress mapping s-vid 200 swap-s-vid 200
+ vlan ingress mapping s-vid 1234 swap-s-vid 1234
+ vlan ingress mapping s-vid 1236 swap-s-vid 1236
+ vlan ingress mapping s-vid 1237 swap-s-vid 1237
+ vlan ingress mapping s-vid 2021 swap-s-vid 2021
+ vlan ingress mapping s-vid 2022 swap-s-vid 2022
+ vlan ingress mapping s-vid 2211 swap-s-vid 2211
+ mtu 2036
+ no shutdown
+ ip dhcp snooping trust
+ ipv6 dhcp snooping trust
+!
+interface ethernet 0/19
+ switchport trunk allowed vlan add 70
+ vlan ingress mapping s-vid 70 swap-s-vid 70
+
+ip dhcp l2-dhcpv4-relay-profile TEST
+ suboptions remote-id 
+  attr 1 length-hidden variable value string PON_TEST
+  attr 2 length-hidden variable value string /
+  attr 3 length-hidden variable value string %HOSTNAME
+  attr 4 length-hidden variable value string /
+  attr 5 length-hidden variable value string %CPU-MAC
+  attr 6 length-hidden variable value string /
+  attr 7 length-hidden variable value string /
+ suboptions circuit-id 
+  attr 1 length-hidden variable value string %INTERFACE
+  attr 2 length-hidden variable value string /
+  attr 3 length-hidden variable value string %VID
+  attr 4 length-hidden variable value string /
+  attr 5 length-hidden variable value string %INNER_VID
+  attr 6 length-hidden variable value string /
+  attr 7 length-hidden variable value string %PORT
+  attr 8 length-hidden variable value string /
+  attr 9 length-hidden variable value string %ONU-ID
+  attr 10 length-hidden variable value string /
+  attr 11 length-hidden variable value string %ONU-MAC
+  attr 12 length-hidden variable value string /
+  attr 13 length-hidden variable value string %ONU_SERIAL_NUM
+!
+
+ipv6 dhcp snooping
+ipv6 dhcp l2-dhcpv6-ldra-profile TEST
+ suboptions remote-id 
+  attr 1 length-hidden variable value string PON_TEST
+  attr 2 length-hidden variable value string /
+  attr 3 length-hidden variable value string %HOSTNAME
+  attr 4 length-hidden variable value string /
+  attr 5 length-hidden variable value string %CPU-MAC
+  attr 6 length-hidden variable value string /
+  attr 7 length-hidden variable value string /
+ suboptions interface-id 
+  attr 1 length-hidden variable value string %INTERFACE
+  attr 2 length-hidden variable value string /
+  attr 3 length-hidden variable value string %VLAN
+  attr 4 length-hidden variable value string /
+  attr 5 length-hidden variable value string %INNER_VID
+  attr 6 length-hidden variable value string /
+  attr 7 length-hidden variable value string %PORT-NUM
+  attr 8 length-hidden variable value string /
+  attr 9 length-hidden variable value string %ONU-ID
+  attr 10 length-hidden variable value string /
+  attr 11 length-hidden variable value string %ONU-MAC
+  attr 12 length-hidden variable value string /
+  attr 13 length-hidden variable value string %ONU_SERIAL_NUM
+!
+
+pppoe tag-format TEST
+ attr 1 value hex 00000DE9
+ attr 2 type 1 length variable value tag-format TEST_c
+ attr 3 type 2 length variable value tag-format TEST_r
+ !
+pppoe tag-format TEST_c
+ attr 1 value string %INTERFACE
+ attr 2 value string /
+ attr 3 value string %VID
+ attr 4 value string /
+ attr 5 value string %INNER_VID
+ attr 6 value string /
+ attr 7 value string %PORT
+ attr 8 value string /
+ attr 9 value string %ONU-ID
+ attr 10 value string /
+ attr 11 value string %ONU-MAC
+ attr 12 value string /
+ attr 13 value string %ONU_SERIAL_NUM
+ !
+pppoe tag-format TEST_r
+ attr 1 value string PON_TEST
+ attr 2 value string /
+ attr 3 value string %HOSTNAME
+ attr 4 value string /
+ attr 5 value string %CPU-MAC
+ attr 6 value string /
+ attr 7 value string /
+ !
+!
+ipv6 l2-dhcpv6-ldra sub-if gpon0/3/24 profile TEST
+ip l2-dhcpv4-relay sub-if xgspon0/3/24 profile TEST
+pppoe intermediate-agent
+ tag-opr-id 1 type 0x0105 sub-if gpon0/3/23 action add format TEST
+ tag-opr-id 2 type 0x0105 sub-if xgspon0/3/23 action add format TEST
+!
+
+interface gpon 0/3
+ switchport mode trunk
+ switchport trunk allowed vlan add 9,21-22,30-31,35,40,200,1234,1236-1237,2021-2022,2211
+ no shutdown
+ olt us-flow-mapping per-gem 
+ olt vlan-flow 9 s-vid 9 tpid 0x8100 mac-lookup 
+ olt vlan-flow 21 s-vid 21 tpid 0x8100 mac-lookup 
+ olt vlan-flow 22 s-vid 22 tpid 0x8100 mac-lookup 
+ olt vlan-flow 30 s-vid 30 tpid 0x8100 mac-lookup 
+ olt vlan-flow 31 s-vid 31 tpid 0x8100 mac-lookup 
+ olt vlan-flow 35 s-vid 35 tpid 0x8100 mac-lookup
+ olt vlan-flow 40 s-vid 40 tpid 0x8100 mac-lookup 
+ olt vlan-flow 200 s-vid 200 tpid 0x8100 mac-lookup 
+ olt vlan-flow 1234 s-vid 1234 tpid 0x8100 mac-lookup 
+ olt vlan-flow 1236 s-vid 1236 tpid 0x8100 mac-lookup 
+ olt vlan-flow 1237 s-vid 1237 tpid 0x8100 mac-lookup 
+ olt vlan-flow 2211 s-vid 2211 tpid 0x8100 mac-lookup 
+ olt vlan-flow 2021 s-vid 2021 tpid 0x8100 mac-lookup 
+ olt vlan-flow 2022 s-vid 2022 tpid 0x8100 mac-lookup 
+ olt vp 21 vlan-flow 40 c-vid 40 mapping-onu 2 gemport 1/1
+ olt vp 22 vlan-flow 200 c-vid 200 mapping-onu 2 gemport 2/1
+ olt vp 23 vlan-flow 2021 c-vid 2021 mapping-onu 2 gemport 3/1
+ olt vp 24 vlan-flow 2022 c-vid 2022 mapping-onu 2 gemport 4/1
+ olt vp 25 vlan-flow 2211 c-vid 2211 mapping-onu 2 gemport 5/1
+ olt vp mcast s-vid 1237
+ onu add 2 ZNTS051c6872 auto-learning
+ onu-profile 2 VEIP
+ exit
+interface xgspon 0/3
+ switchport mode trunk
+ switchport trunk allowed vlan add 9,21-22,30-31,35,40,200,1234,1236-1237,2021-2022,2211
+ no shutdown
+ olt us-flow-mapping per-gem 
+ olt vlan-flow 9 s-vid 9 tpid 0x8100 mac-lookup 
+ olt vlan-flow 21 s-vid 21 tpid 0x8100 mac-lookup 
+ olt vlan-flow 22 s-vid 22 tpid 0x8100 mac-lookup 
+ olt vlan-flow 30 s-vid 30 tpid 0x8100 mac-lookup 
+ olt vlan-flow 31 s-vid 31 tpid 0x8100 mac-lookup 
+ olt vlan-flow 35 s-vid 35 tpid 0x8100 mac-lookup
+ olt vlan-flow 40 s-vid 40 tpid 0x8100 mac-lookup 
+ olt vlan-flow 200 s-vid 200 tpid 0x8100 mac-lookup 
+ olt vlan-flow 1234 s-vid 1234 tpid 0x8100 mac-lookup 
+ olt vlan-flow 1236 s-vid 1236 tpid 0x8100 mac-lookup 
+ olt vlan-flow 1237 s-vid 1237 tpid 0x8100 mac-lookup 
+ olt vlan-flow 2211 s-vid 2211 tpid 0x8100 mac-lookup 
+ olt vlan-flow 2021 s-vid 2021 tpid 0x8100 mac-lookup 
+ olt vlan-flow 2022 s-vid 2022 tpid 0x8100 mac-lookup 
+ olt vp 21 vlan-flow 40 c-vid 40 mapping-onu 2 gemport 1/1
+ olt vp 22 vlan-flow 200 c-vid 200 mapping-onu 2 gemport 2/1
+ olt vp 23 vlan-flow 2021 c-vid 2021 mapping-onu 2 gemport 3/1
+ olt vp 24 vlan-flow 2022 c-vid 2022 mapping-onu 2 gemport 4/1
+ olt vp 25 vlan-flow 2211 c-vid 2211 mapping-onu 2 gemport 5/1
+ olt vp mcast s-vid 1237
+ onu add 2 ZNTS051d273f auto-learning
+ onu-profile 2 VEIP
+ end
+write
